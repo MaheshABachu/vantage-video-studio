@@ -53,15 +53,13 @@ Re-check with `/refresh-site` when the site changes.
 - Company question frequencies come from a public, crowd-sourced dataset of LeetCode company tags (`liquidslr/leetcode-company-wise-problems`), per time window.
 - Describe them as "most frequently reported" / "top by frequency". **Never** say "Google asks this X% of the time" or present frequency as a probability.
 - Job postings are aggregated from three public GitHub job lists (jobright-ai, speedyapply, SimplifyJobs).
-- TODO: confirm whether you want the data sources named on screen (e.g. small "Source: public LeetCode company-tag data" footnote).
+- Do Not show the source
 
 ## Tone
 
 - Direct, peer-to-peer, student-friendly. Short sentences. Confident, not hype.
 - No fake urgency, no "secret hack" or "guaranteed offer" claims.
 - Respectful of LeetCode: Vantage is a cheaper alternative, not "LeetCode is a scam".
-- TODO: any words or topics you want to avoid?
-
 ## Content pillars
 
 1. **Company question intel:** what a specific company asks most (top questions, difficulty mix, top topics, time-window changes).

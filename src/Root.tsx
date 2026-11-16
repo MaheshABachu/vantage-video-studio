@@ -29,6 +29,7 @@ import { RankScene as UberRankScene } from "./experiments/uber/RankScene";
 import { RevealScene as UberRevealScene } from "./experiments/uber/RevealScene";
 import { UberCtaScene } from "./experiments/uber/CtaScene";
 import { TopicScene as UberTopicScene } from "./experiments/uber/TopicScene";
+import { BrandTestSheet } from "./compositions/BrandTestSheet";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -280,6 +281,26 @@ export const RemotionRoot: React.FC = () => {
         />
       </Folder>
       <MyComposition />
+      <Folder name="Studio">
+        <Composition
+          id="BrandTestSheet-dark"
+          component={BrandTestSheet}
+          durationInFrames={30}
+          fps={30}
+          width={1080}
+          height={1920}
+          defaultProps={{ theme: "dark" as const }}
+        />
+        <Composition
+          id="BrandTestSheet-light"
+          component={BrandTestSheet}
+          durationInFrames={30}
+          fps={30}
+          width={1080}
+          height={1920}
+          defaultProps={{ theme: "light" as const }}
+        />
+      </Folder>
     </>
   );
 };

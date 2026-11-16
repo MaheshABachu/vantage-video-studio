@@ -16,6 +16,8 @@
   },
   "exclude": [
     "remotion.config.ts",
-    "pipeline"
+    "pipeline",
+    "out",
+    "node_modules"
   ]
 }

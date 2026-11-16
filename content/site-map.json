@@ -1,0 +1,136 @@
+{
+  "$comment": "How to reach every Vantage view for captures. Built from recruitLens source + Playwright exploration of the live site (test account), 2026-11-16. The app has NO router: everything is in-app state reached by clicks from VANTAGE_URL. Selectors prefer data-tour attributes (documented as stable in recruitLens CLAUDE.md), ARIA labels/roles and visible text over CSS classes. Re-run /refresh-site after UI changes.",
+  "updatedAt": "2026-11-16",
+  "baseUrl": "https://www.vantageprep.dev/",
+  "login": {
+    "how": "pipeline/vantage.ts openSession(): reuses .auth/vantage.json storageState; re-logs in via landing 'Sign in' button → dialog email/password → submit when the session expired.",
+    "signedInMarker": "[data-tour=\"tabs\"]",
+    "theme": "localStorage 'vantage-theme' = 'light' | 'dark' (set by openSession before load)",
+    "onboarding": "Tour suppressed via 'vantage-onboarded:<uid>' localStorage; alerts intake dismissed with its 'Skip' button."
+  },
+  "personalInfo": {
+    "$comment": "Hidden in EVERY capture by CSS injection (capture.ts adds them automatically). mode 'remove' = display:none (layout reflows, no hole); 'blank' = visibility:hidden (keeps layout).",
+    "alwaysHide": [
+      { "selector": "[data-tour=\"account\"]", "mode": "blank" },
+      { "selector": "[data-tour=\"leetcode\"]", "mode": "blank" },
+      { "selector": ".companies-board__card:has(.progress-ring)", "mode": "remove" },
+      { "selector": ".company-questions__solved", "mode": "blank" },
+      { "selector": ".pin-button", "mode": "blank" }
+    ],
+    "notes": {
+      "[data-tour=\"account\"]": "Avatar button showing the account's initial; its menu shows the email. Never open it.",
+      "[data-tour=\"leetcode\"]": "LeetCode username input + Sync button (would show a linked username).",
+      ".companies-board__card:has(.progress-ring)": "Per-user 'Progress' card (solved X / N). Hiding it lets the Topic Chart move up.",
+      ".company-questions__solved": "Per-row solved check mark (test account has none, hidden anyway).",
+      ".pin-button": "'Pin' / 'In process' toggles are per-user state."
+    },
+    "alsoAvoid": [
+      "Filter by solved status select (keep at 'All')",
+      "Account menu and Job alerts screen (contain email/preferences)",
+      "Featured tiles' solved counts if the test account ever syncs LeetCode — never sync it"
+    ]
+  },
+  "tabs": {
+    "selector": "[data-tour=\"tabs\"]",
+    "items": {
+      "companyQuestions": { "click": "role=button[name=\"Company Questions\"]" },
+      "jobs": { "click": "role=button[name=\"Jobs\"]" },
+      "internships": { "click": "role=button[name=\"Internships\"]" }
+    }
+  },
+  "views": {
+    "companyHome": {
+      "description": "Company Questions tab before a company is picked: 16 featured company tiles (questions count, N this month, E/M/H bar) and 'Asked the most this month' trending list.",
+      "reach": [{ "action": "goto", "url": "/" }, { "action": "waitFor", "selector": "[data-tour=\"featured\"]" }],
+      "zoomTargets": {
+        "featuredGrid": { "selector": "[data-tour=\"featured\"]", "description": "16 featured companies with question counts and this-month counts" },
+        "featuredTile": { "selector": ".featured-companies__tile:has-text(\"<Company>\")", "description": "One company tile (FAANG badge, counts, difficulty mix bar)" },
+        "trending": { "selector": "[data-tour=\"trending\"]", "description": "'Asked the most this month': questions asked by the most companies in the last 30 days, with company chips" },
+        "headerCount": { "selector": ".companies-board__heading", "description": "'Company Questions · 470 companies in the question bank'" }
+      }
+    },
+    "companyQuestions": {
+      "description": "A picked company: header (logo, name, 'N questions in this window'), compact company switcher, Topic Chart (radar + topic bars), All questions list with filters.",
+      "reach": {
+        "featured": [{ "action": "click", "selector": ".featured-companies__tile:has-text(\"<Company>\")" }],
+        "anyCompany": [
+          { "action": "fill", "selector": "[aria-label=\"Look up a company\"]", "value": "<Company>" },
+          { "action": "click", "selector": "role=option[name=\"<Company>\"]" }
+        ],
+        "then": [{ "action": "waitFor", "selector": ".companies-board__questions .company-questions__row" }]
+      },
+      "filters": {
+        "timeWindow": {
+          "selector": "[aria-label=\"Filter by time window\"]",
+          "type": "select",
+          "options": { "all_time": "All time", "6months_plus": "6+ months", "6months": "6 months", "3months": "3 months", "30days": "30 days" },
+          "default": "all_time",
+          "note": "Drives the header count, Topic Chart and the list together."
+        },
+        "difficulty": { "selector": "[aria-label=\"Filter by difficulty\"]", "type": "select", "options": { "all": "Difficulty", "easy": "Easy", "medium": "Medium", "hard": "Hard" } },
+        "premium": { "selector": "[aria-label=\"Filter LeetCode Premium questions\"]", "type": "select", "options": { "all": "Free + Premium", "free": "Free only" } },
+        "sort": { "selector": "[aria-label=\"Sort questions\"]", "type": "select", "options": { "frequency": "Frequency", "name": "Name" }, "default": "frequency" },
+        "topic": {
+          "selector": "[aria-label=\"Filter by topic\"]",
+          "type": "combobox",
+          "steps": [
+            { "action": "fill", "selector": "[aria-label=\"Filter by topic\"]", "value": "<Topic>" },
+            { "action": "click", "selector": "role=option[name=\"<Topic>\"]" }
+          ]
+        },
+        "solved": { "selector": "[aria-label=\"Filter by solved status\"]", "note": "per-user; keep at 'all'" }
+      },
+      "zoomTargets": {
+        "header": { "selector": ".companies-board__heading", "description": "Company logo + name + 'N questions in this window'" },
+        "questionList": { "selector": ".companies-board__questions", "description": "All questions card: filters + rows (difficulty pill, title, topics, frequency bar + %)" },
+        "firstRows": { "selector": ".companies-board__questions .company-questions__row >> nth=0", "description": "Top-ranked question row" },
+        "topicChart": { "selector": ".companies-board__card:has(.topic-profile__body)", "description": "Topic Chart: radar (top 16 topics) + topic score bars" },
+        "topicBars": { "selector": ".topic-profile__bars", "description": "Topic score bars only" },
+        "filters": { "selector": ".companies-board__questions .stage-filter__select >> nth=0", "description": "Time window select" }
+      },
+      "displayRules": {
+        "frequency": "Row shows frequency_score.toFixed(1) + '%' with tooltip 'How often this company asks it'; bar width = frequency_score%.",
+        "topicScore": "Topic Chart score = sum over questions in the window of (frequency_score/100 × difficulty weight easy 1/medium 2/hard 3) per topic, normalized so the top topic = 100.",
+        "companyHue": "Bars and highlights use the company's hue (content/brand.json companyHues)."
+      }
+    },
+    "jobs": {
+      "description": "New-grad roles feed grouped by day ('Today N roles', 'Yesterday N roles'), merged from 3 sources.",
+      "reach": [{ "action": "click", "selector": "role=button[name=\"Jobs\"]" }, { "action": "waitFor", "selector": "[data-tour=\"job-row\"]" }],
+      "filters": {
+        "search": { "selector": "[aria-label=\"Search postings\"]", "type": "text" },
+        "category": { "selector": "[aria-label=\"Filter by category\"]", "type": "select", "options": { "All": "All categories", "AI/ML/Data": "AI/ML/Data", "Hardware": "Hardware", "Product": "Product", "Quant": "Quant", "Software": "Software" } },
+        "source": { "selector": "[aria-label=\"Filter by source\"]", "type": "select", "options": { "All": "All sources", "jobright": "jobright", "simplify": "simplify", "speedyapply": "speedyapply" }, "note": "Don't show source names on screen (site.md: do not show the source)." },
+        "sort": { "selector": "[aria-label=\"Sort postings\"]", "type": "select", "options": { "date": "Sort: Newest", "company": "Sort: Company" } },
+        "workModel": { "type": "segmented", "buttons": ["Any location", "Hybrid", "On Site", "Remote"], "selector": ".jobs-board__segment:has-text(\"<Label>\")" },
+        "toggles": { "type": "toggle-buttons", "buttons": ["Hide visa blockers", "FAANG+", "Has salary", "New this week"], "selector": ".jobs-board__toggle:has-text(\"<Label>\")" }
+      },
+      "zoomTargets": {
+        "summary": { "selector": ".jobs-board__header", "description": "Title + 'N open roles · N new this week · N companies' (matches db.ts posting_summary)" },
+        "toggles": { "selector": "[data-tour=\"job-toggles\"]", "description": "Work-model segment + Hide visa blockers / FAANG+ / Has salary / New this week" },
+        "firstSection": { "selector": ".jobs-board__section >> nth=0", "description": "'Today N roles' group" },
+        "row": { "selector": "[data-tour=\"job-row\"]", "description": "One posting: logo, title, New badge, company, location, tags" },
+        "prepButton": { "selector": "[data-tour=\"prep\"]", "description": "'Prep N Qs' button linking a posting to its company's questions" }
+      }
+    },
+    "internships": {
+      "description": "Same board as Jobs for internships ('Today N roles' …).",
+      "reach": [{ "action": "click", "selector": "role=button[name=\"Internships\"]" }, { "action": "waitFor", "selector": "[data-tour=\"job-row\"]" }],
+      "filters": "same as jobs",
+      "zoomTargets": "same as jobs"
+    },
+    "landing": {
+      "description": "Signed-out marketing page (use a fresh, logged-out context). Headline, LeetCode Premium price receipt, live counts sentence, features, pricing, Rooted section.",
+      "reach": [{ "action": "goto", "url": "/" }],
+      "signedOut": true,
+      "zoomTargets": {
+        "receipt": { "selector": "figure.landing-receipt", "description": "Monthly price comparison: LeetCode Premium vs Vantage" }
+      }
+    }
+  },
+  "viewports": {
+    "default": { "w": 1440, "h": 900, "scale": 2, "note": "Desktop layout; deviceScaleFactor 2 so zooms stay crisp in 1080x1920." },
+    "tall": { "w": 1440, "h": 1400, "scale": 2, "note": "Company view with list and chart both visible." },
+    "mobile": { "w": 430, "h": 932, "scale": 3, "note": "Phone layout: header + company switcher fill the first screen, so the question list is below the fold. Use element screenshots after scrollTo (questionList, topicChart), not full-page shots." }
+  }
+}
