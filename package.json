@@ -8,22 +8,27 @@
   "dependencies": {
     "@remotion/cli": "4.0.530",
     "@remotion/transitions": "4.0.530",
+    "dotenv": "18.0.10",
     "react": "19.2.3",
     "react-dom": "19.2.3",
-    "remotion": "4.0.530"
+    "remotion": "4.0.530",
+    "zod": "4.6.7"
   },
   "devDependencies": {
     "@remotion/eslint-config-flat": "4.0.530",
+    "@types/node": "26.6.6",
     "@types/react": "19.2.7",
     "@types/web": "0.0.166",
     "eslint": "9.39.5",
     "prettier": "3.8.1",
+    "tsx": "4.23.15",
     "typescript": "5.9.3"
   },
   "scripts": {
     "dev": "remotion studio",
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
-    "lint": "eslint src && tsc"
+    "lint": "eslint src && tsc && tsc -p pipeline",
+    "config": "tsx pipeline/config.ts"
   }
 }
