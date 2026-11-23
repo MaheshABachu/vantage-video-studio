@@ -57,9 +57,11 @@ and use what they show as extra facts (`source: { kind: "capture", file: "captur
    - Ids: lowercase, `a-z0-9-_.`.
 
 7. **Script** → `briefs/<brief-id>/script.json` (schema `VideoScript`):
+   - Set `theme` and, for single-company videos, `company` (gives the video that company's hue, as on the site).
    - Scene 0 is a `hook`: the first sentence must make a CS student stop scrolling (a surprising fact, a question, a stake).
    - Mix real captures (`captureFocus` with `captureId` + `focusIndex`, short `caption`) with native scenes
-     (`rankedList` ≤ 7 items, `questionCard`, `statCallout` ≤ 3 facts). Real UI early — it proves the data is real.
+     (`rankedList` ≤ 7 items, `questionCard`, `statCallout` ≤ 3 facts). Give every `statCallout` short on-screen
+     `labels` (one per fact, e.g. `"are Medium"`, `"questions in the last 30 days"`) — they're validated too. Real UI early — it proves the data is real.
    - Last scene: `adCard` with headline **"Every company's questions. One place."** and subline
      **"Try Vantage free for 3 days — vantageprep.dev"** (or another wording listed in site.md).
    - `sceneNarration`: one entry per scene, 75–150 words total, written for the ear: short sentences,
@@ -75,5 +77,7 @@ and use what they show as extra facts (`source: { kind: "capture", file: "captur
 
 10. **Show the user**: the script (scene by scene: type, on-screen content, narration), the facts used with their
     source query ids, any cross-check notes, and one representative capture. Then ask **"Render now?"**
-    - On yes: `npm run build -- <brief-id>`. If that script doesn't exist yet (build pipeline is Phase 6),
-      say so and stop — the brief stays `scripted` and will render once the build exists.
+    - On yes: `npm run build -- <brief-id>` (voice → captions → render → upload kit). Then read
+      `build/transcript-check.txt` (mispronunciations), render a few stills or watch `build/final.mp4` if possible,
+      and give the user the MP4 path + `UPLOAD_KIT.md`.
+    - On no: the brief stays `scripted`; `/auto` or `npm run build -- --all-ready` renders it later.

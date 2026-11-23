@@ -1,6 +1,6 @@
 {
-  "status": "scripted",
-  "updatedAt": "2026-11-23T21:54:35.064Z",
+  "status": "rendered",
+  "updatedAt": "2026-11-23T22:39:44.657Z",
   "steps": {
     "queries": {
       "doneAt": "2026-11-23T21:53:29.900Z"
@@ -9,7 +9,22 @@
       "doneAt": "2026-11-23T21:53:46.528Z"
     },
     "01-validate": {
-      "doneAt": "2026-11-23T21:54:35.064Z"
+      "doneAt": "2026-11-23T22:32:55.325Z"
+    },
+    "02-prepare-images": {
+      "doneAt": "2026-11-23T22:32:55.328Z"
+    },
+    "03-tts": {
+      "doneAt": "2026-11-23T22:32:55.410Z"
+    },
+    "04-transcribe": {
+      "doneAt": "2026-11-23T22:34:06.965Z"
+    },
+    "05-render": {
+      "doneAt": "2026-11-23T22:39:43.627Z"
+    },
+    "06-upload-kit": {
+      "doneAt": "2026-11-23T22:39:44.657Z"
     }
   }
 }
