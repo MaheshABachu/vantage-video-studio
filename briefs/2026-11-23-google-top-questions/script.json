@@ -2,14 +2,64 @@
   "title": "Google's most asked coding questions",
   "theme": "dark",
   "scenes": [
-    { "type": "hook", "text": "Google: 2,344 tagged questions. These come up most." },
-    { "type": "captureFocus", "captureId": "google-all-time", "focusIndex": 1, "caption": "Google · all time · sorted by frequency" },
-    { "type": "rankedList", "title": "Google's top 5 by frequency", "factIds": ["q1.title", "q2.title", "q3.title", "q4.title", "q5.title"] },
-    { "type": "questionCard", "factIds": ["q3.title"] },
-    { "type": "statCallout", "factIds": ["mix.medium.pct", "mix.hard.pct"] },
-    { "type": "captureFocus", "captureId": "google-all-time", "focusIndex": 2, "caption": "Array leads the Topic Chart" },
-    { "type": "statCallout", "factIds": ["count.last_30_days"] },
-    { "type": "adCard", "headline": "Every company's questions. One place.", "subline": "Try Vantage free for 3 days — vantageprep.dev" }
+    {
+      "type": "hook",
+      "text": "Google: 2,344 tagged questions. These come up most."
+    },
+    {
+      "type": "captureFocus",
+      "captureId": "google-all-time",
+      "focusIndex": 1,
+      "caption": "Google · all time · sorted by frequency"
+    },
+    {
+      "type": "rankedList",
+      "title": "Google's top 5 by frequency",
+      "factIds": [
+        "q1.title",
+        "q2.title",
+        "q3.title",
+        "q4.title",
+        "q5.title"
+      ]
+    },
+    {
+      "type": "questionCard",
+      "factIds": [
+        "q3.title"
+      ]
+    },
+    {
+      "type": "statCallout",
+      "factIds": [
+        "mix.medium.pct",
+        "mix.hard.pct"
+      ],
+      "labels": [
+        "of Google questions are Medium",
+        "are Hard"
+      ]
+    },
+    {
+      "type": "captureFocus",
+      "captureId": "google-all-time",
+      "focusIndex": 2,
+      "caption": "Array leads the Topic Chart"
+    },
+    {
+      "type": "statCallout",
+      "factIds": [
+        "count.last_30_days"
+      ],
+      "labels": [
+        "Google questions reported in the last 30 days"
+      ]
+    },
+    {
+      "type": "adCard",
+      "headline": "Every company's questions. One place.",
+      "subline": "Try Vantage free for 3 days — vantageprep.dev"
+    }
   ],
   "sceneNarration": [
     "Google has 2,344 interview questions on record. Here are the ones that come up most.",
@@ -27,5 +77,13 @@
     "youtubeTitle": "Google's Most Asked Coding Interview Questions (Ranked by Frequency)",
     "youtubeDescription": "Google's top questions by frequency, its difficulty mix and top topics — pulled from Vantage's company question bank. Try Vantage free for 3 days at vantageprep.dev."
   },
-  "hashtags": ["#leetcode", "#codinginterview", "#google", "#softwareengineer", "#csstudent", "#techinterview"]
+  "hashtags": [
+    "#leetcode",
+    "#codinginterview",
+    "#google",
+    "#softwareengineer",
+    "#csstudent",
+    "#techinterview"
+  ],
+  "company": "Google"
 }

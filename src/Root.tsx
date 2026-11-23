@@ -30,6 +30,9 @@ import { RevealScene as UberRevealScene } from "./experiments/uber/RevealScene";
 import { UberCtaScene } from "./experiments/uber/CtaScene";
 import { TopicScene as UberTopicScene } from "./experiments/uber/TopicScene";
 import { BrandTestSheet } from "./compositions/BrandTestSheet";
+import { calculateShortMetadata, ShortVideo } from "./compositions/ShortVideo";
+import shortFixture from "./compositions/fixtures/short-fixture.json";
+import type { ShortVideoProps } from "./compositions/short/props";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -301,6 +304,16 @@ export const RemotionRoot: React.FC = () => {
           defaultProps={{ theme: "light" as const }}
         />
       </Folder>
+      <Composition
+        id="ShortVideo"
+        component={ShortVideo}
+        durationInFrames={300}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={shortFixture as ShortVideoProps}
+        calculateMetadata={calculateShortMetadata}
+      />
     </>
   );
 };

@@ -1,0 +1,842 @@
+{
+  "briefId": "fixture (2026-11-23-amazon-top-30-days)",
+  "title": "Amazon's top interview questions right now",
+  "theme": "dark",
+  "company": "Amazon",
+  "scenes": [
+    {
+      "scene": {
+        "type": "hook",
+        "text": "Amazon's list just changed."
+      },
+      "startSec": 0,
+      "endSec": 5.949
+    },
+    {
+      "scene": {
+        "type": "captureFocus",
+        "capture": {
+          "src": "fixtures/short/images/amazon-30-days.png",
+          "width": 2880,
+          "height": 2800,
+          "focus": [
+            {
+              "description": "Amazon header with 30-day question count",
+              "box": {
+                "x": 48,
+                "y": 258,
+                "w": 601,
+                "h": 110
+              }
+            },
+            {
+              "description": "All questions list, 30 days, sorted by frequency",
+              "box": {
+                "x": 1422,
+                "y": 596,
+                "w": 1410,
+                "h": 2130
+              }
+            },
+            {
+              "description": "Topic Chart, 30 days",
+              "box": {
+                "x": 48,
+                "y": 596,
+                "w": 1342,
+                "h": 1445
+              }
+            }
+          ]
+        },
+        "focusIndex": 1,
+        "caption": "Amazon · last 30 days · sorted by frequency"
+      },
+      "startSec": 5.949,
+      "endSec": 11.122
+    },
+    {
+      "scene": {
+        "type": "rankedList",
+        "title": "Amazon's top 5, last 30 days",
+        "questions": [
+          {
+            "rank": 1,
+            "title": "Two Sum",
+            "difficulty": "easy",
+            "frequency": 100,
+            "topics": [
+              "Array",
+              "Hash Table"
+            ]
+          },
+          {
+            "rank": 2,
+            "title": "Maximum Coins From K Consecutive Bags",
+            "difficulty": "medium",
+            "frequency": 88.4,
+            "topics": [
+              "Array",
+              "Binary Search",
+              "Greedy",
+              "Prefix Sum",
+              "Sliding Window",
+              "Sorting"
+            ]
+          },
+          {
+            "rank": 3,
+            "title": "Longest Substring Without Repeating Characters",
+            "difficulty": "medium",
+            "frequency": 84.9,
+            "topics": [
+              "Hash Table",
+              "Sliding Window",
+              "String"
+            ]
+          },
+          {
+            "rank": 4,
+            "title": "Trapping Rain Water",
+            "difficulty": "hard",
+            "frequency": 80.7,
+            "topics": [
+              "Array",
+              "Dynamic Programming",
+              "Monotonic Stack",
+              "Stack",
+              "Two Pointers"
+            ]
+          },
+          {
+            "rank": 5,
+            "title": "Group Anagrams",
+            "difficulty": "medium",
+            "frequency": 78.4,
+            "topics": [
+              "Array",
+              "Hash Table",
+              "Sorting",
+              "String"
+            ]
+          }
+        ]
+      },
+      "startSec": 11.122,
+      "endSec": 21.72
+    },
+    {
+      "scene": {
+        "type": "questionCard",
+        "question": {
+          "rank": 2,
+          "title": "Maximum Coins From K Consecutive Bags",
+          "difficulty": "medium",
+          "frequency": 88.4,
+          "topics": [
+            "Array",
+            "Binary Search",
+            "Greedy",
+            "Prefix Sum",
+            "Sliding Window",
+            "Sorting"
+          ]
+        }
+      },
+      "startSec": 21.72,
+      "endSec": 23.92
+    },
+    {
+      "scene": {
+        "type": "statCallout",
+        "stats": [
+          {
+            "id": "mover1.freq_30d",
+            "label": "frequency score, last 30 days",
+            "value": 88.4
+          },
+          {
+            "id": "mover1.freq_all_time",
+            "label": "frequency score, all time",
+            "value": 47.3
+          }
+        ]
+      },
+      "startSec": 23.92,
+      "endSec": 30.777
+    },
+    {
+      "scene": {
+        "type": "statCallout",
+        "stats": [
+          {
+            "id": "count.30days",
+            "label": "Amazon questions in the last 30 days",
+            "value": 171
+          },
+          {
+            "id": "mix.medium.pct",
+            "label": "are Medium",
+            "value": 57.9
+          }
+        ]
+      },
+      "startSec": 30.777,
+      "endSec": 38.403
+    },
+    {
+      "scene": {
+        "type": "captureFocus",
+        "capture": {
+          "src": "fixtures/short/images/amazon-30-days.png",
+          "width": 2880,
+          "height": 2800,
+          "focus": [
+            {
+              "description": "Amazon header with 30-day question count",
+              "box": {
+                "x": 48,
+                "y": 258,
+                "w": 601,
+                "h": 110
+              }
+            },
+            {
+              "description": "All questions list, 30 days, sorted by frequency",
+              "box": {
+                "x": 1422,
+                "y": 596,
+                "w": 1410,
+                "h": 2130
+              }
+            },
+            {
+              "description": "Topic Chart, 30 days",
+              "box": {
+                "x": 48,
+                "y": 596,
+                "w": 1342,
+                "h": 1445
+              }
+            }
+          ]
+        },
+        "focusIndex": 2,
+        "caption": "Array leads the Topic Chart"
+      },
+      "startSec": 38.403,
+      "endSec": 42.833
+    },
+    {
+      "scene": {
+        "type": "adCard",
+        "headline": "Every company's questions. One place.",
+        "subline": "Try Vantage free for 3 days — vantageprep.dev"
+      },
+      "startSec": 42.833,
+      "endSec": 50.69
+    }
+  ],
+  "totalSec": 50.69,
+  "audio": "fixtures/short/audio.wav",
+  "captions": [
+    {
+      "text": " Amazon's",
+      "startMs": 390,
+      "endMs": 720
+    },
+    {
+      "text": " interview",
+      "startMs": 720,
+      "endMs": 1540
+    },
+    {
+      "text": " list",
+      "startMs": 1540,
+      "endMs": 1900
+    },
+    {
+      "text": " just",
+      "startMs": 1900,
+      "endMs": 2260
+    },
+    {
+      "text": " changed.",
+      "startMs": 2260,
+      "endMs": 3200
+    },
+    {
+      "text": " One",
+      "startMs": 3200,
+      "endMs": 3390
+    },
+    {
+      "text": " question",
+      "startMs": 3390,
+      "endMs": 3900
+    },
+    {
+      "text": " is",
+      "startMs": 3900,
+      "endMs": 4030
+    },
+    {
+      "text": " surging,",
+      "startMs": 4030,
+      "endMs": 4660
+    },
+    {
+      "text": " and",
+      "startMs": 4660,
+      "endMs": 4670
+    },
+    {
+      "text": " it's",
+      "startMs": 4670,
+      "endMs": 4880
+    },
+    {
+      "text": " now",
+      "startMs": 4880,
+      "endMs": 5040
+    },
+    {
+      "text": " number",
+      "startMs": 5040,
+      "endMs": 5440
+    },
+    {
+      "text": " two.",
+      "startMs": 5440,
+      "endMs": 6050,
+      "pageBreakAfter": true
+    },
+    {
+      "text": " Here's",
+      "startMs": 6050,
+      "endMs": 6330
+    },
+    {
+      "text": " Amazon",
+      "startMs": 6330,
+      "endMs": 6750
+    },
+    {
+      "text": " on",
+      "startMs": 6750,
+      "endMs": 6890
+    },
+    {
+      "text": " Vantage,",
+      "startMs": 6890,
+      "endMs": 7910
+    },
+    {
+      "text": " filtered",
+      "startMs": 7910,
+      "endMs": 8130
+    },
+    {
+      "text": " to",
+      "startMs": 8130,
+      "endMs": 8360
+    },
+    {
+      "text": " the",
+      "startMs": 8360,
+      "endMs": 8420
+    },
+    {
+      "text": " last",
+      "startMs": 8420,
+      "endMs": 8900
+    },
+    {
+      "text": " 30",
+      "startMs": 8900,
+      "endMs": 9250
+    },
+    {
+      "text": " days",
+      "startMs": 9250,
+      "endMs": 9670
+    },
+    {
+      "text": " and",
+      "startMs": 9670,
+      "endMs": 9780
+    },
+    {
+      "text": " sorted",
+      "startMs": 9780,
+      "endMs": 10160
+    },
+    {
+      "text": " by",
+      "startMs": 10160,
+      "endMs": 10290
+    },
+    {
+      "text": " frequency.",
+      "startMs": 10290,
+      "endMs": 11160,
+      "pageBreakAfter": true
+    },
+    {
+      "text": " Two",
+      "startMs": 11160,
+      "endMs": 11290
+    },
+    {
+      "text": " Sum",
+      "startMs": 11290,
+      "endMs": 11490
+    },
+    {
+      "text": " is",
+      "startMs": 11490,
+      "endMs": 11620
+    },
+    {
+      "text": " still",
+      "startMs": 11620,
+      "endMs": 11950
+    },
+    {
+      "text": " number",
+      "startMs": 11950,
+      "endMs": 12350
+    },
+    {
+      "text": " one.",
+      "startMs": 12350,
+      "endMs": 13240
+    },
+    {
+      "text": " Then",
+      "startMs": 13240,
+      "endMs": 13360
+    },
+    {
+      "text": " Maximum",
+      "startMs": 13360,
+      "endMs": 13980
+    },
+    {
+      "text": " Coins",
+      "startMs": 13980,
+      "endMs": 14370
+    },
+    {
+      "text": " From",
+      "startMs": 14370,
+      "endMs": 14700
+    },
+    {
+      "text": " K",
+      "startMs": 14700,
+      "endMs": 14920
+    },
+    {
+      "text": " Consecutive",
+      "startMs": 14920,
+      "endMs": 15640
+    },
+    {
+      "text": " Bags,",
+      "startMs": 15640,
+      "endMs": 16030
+    },
+    {
+      "text": " Longest",
+      "startMs": 16030,
+      "endMs": 16530
+    },
+    {
+      "text": " Substring",
+      "startMs": 16530,
+      "endMs": 17080
+    },
+    {
+      "text": " Without",
+      "startMs": 17080,
+      "endMs": 17540
+    },
+    {
+      "text": " Repeating",
+      "startMs": 17540,
+      "endMs": 18130
+    },
+    {
+      "text": " Characters,",
+      "startMs": 18130,
+      "endMs": 19290
+    },
+    {
+      "text": " Trapping",
+      "startMs": 19290,
+      "endMs": 19540
+    },
+    {
+      "text": " Rain",
+      "startMs": 19540,
+      "endMs": 19859
+    },
+    {
+      "text": " Water,",
+      "startMs": 19859,
+      "endMs": 20120
+    },
+    {
+      "text": " and",
+      "startMs": 20120,
+      "endMs": 20450
+    },
+    {
+      "text": " Group",
+      "startMs": 20450,
+      "endMs": 20800
+    },
+    {
+      "text": " Anagrams.",
+      "startMs": 20800,
+      "endMs": 21760,
+      "pageBreakAfter": true
+    },
+    {
+      "text": " That",
+      "startMs": 21760,
+      "endMs": 22000
+    },
+    {
+      "text": " second",
+      "startMs": 22000,
+      "endMs": 22490
+    },
+    {
+      "text": " one",
+      "startMs": 22490,
+      "endMs": 22730
+    },
+    {
+      "text": " is",
+      "startMs": 22730,
+      "endMs": 22890
+    },
+    {
+      "text": " the",
+      "startMs": 22890,
+      "endMs": 23120
+    },
+    {
+      "text": " riser.",
+      "startMs": 23120,
+      "endMs": 23960,
+      "pageBreakAfter": true
+    },
+    {
+      "text": " Its",
+      "startMs": 23960,
+      "endMs": 24050
+    },
+    {
+      "text": " frequency",
+      "startMs": 24050,
+      "endMs": 24740
+    },
+    {
+      "text": " score",
+      "startMs": 24740,
+      "endMs": 25140
+    },
+    {
+      "text": " is",
+      "startMs": 25140,
+      "endMs": 25300
+    },
+    {
+      "text": " 88.4",
+      "startMs": 25300,
+      "endMs": 26360
+    },
+    {
+      "text": " over",
+      "startMs": 26360,
+      "endMs": 26640
+    },
+    {
+      "text": " the",
+      "startMs": 26640,
+      "endMs": 26720
+    },
+    {
+      "text": " last",
+      "startMs": 26720,
+      "endMs": 26920
+    },
+    {
+      "text": " 30",
+      "startMs": 26930,
+      "endMs": 27470
+    },
+    {
+      "text": " days,",
+      "startMs": 27470,
+      "endMs": 28180
+    },
+    {
+      "text": " up",
+      "startMs": 28180,
+      "endMs": 28190
+    },
+    {
+      "text": " from",
+      "startMs": 28190,
+      "endMs": 28640
+    },
+    {
+      "text": " 47.3",
+      "startMs": 28640,
+      "endMs": 29770
+    },
+    {
+      "text": " all",
+      "startMs": 29770,
+      "endMs": 30810
+    },
+    {
+      "text": " time.",
+      "startMs": 30810,
+      "endMs": 31210,
+      "pageBreakAfter": true
+    },
+    {
+      "text": " Amazon",
+      "startMs": 30810,
+      "endMs": 31370
+    },
+    {
+      "text": " has",
+      "startMs": 31370,
+      "endMs": 31720
+    },
+    {
+      "text": " 171",
+      "startMs": 31720,
+      "endMs": 32760
+    },
+    {
+      "text": " questions",
+      "startMs": 32760,
+      "endMs": 33280
+    },
+    {
+      "text": " reported",
+      "startMs": 33280,
+      "endMs": 33880
+    },
+    {
+      "text": " in",
+      "startMs": 33880,
+      "endMs": 33960
+    },
+    {
+      "text": " the",
+      "startMs": 33960,
+      "endMs": 34040
+    },
+    {
+      "text": " last",
+      "startMs": 34040,
+      "endMs": 34240
+    },
+    {
+      "text": " 30",
+      "startMs": 34240,
+      "endMs": 34600
+    },
+    {
+      "text": " days,",
+      "startMs": 34600,
+      "endMs": 34980
+    },
+    {
+      "text": " and",
+      "startMs": 34980,
+      "endMs": 35540
+    },
+    {
+      "text": " 57.9",
+      "startMs": 35540,
+      "endMs": 36068
+    },
+    {
+      "text": " percent",
+      "startMs": 36068,
+      "endMs": 36500
+    },
+    {
+      "text": " of",
+      "startMs": 36500,
+      "endMs": 36690
+    },
+    {
+      "text": " them",
+      "startMs": 36690,
+      "endMs": 37070
+    },
+    {
+      "text": " are",
+      "startMs": 37070,
+      "endMs": 37360
+    },
+    {
+      "text": " Medium.",
+      "startMs": 37360,
+      "endMs": 38440,
+      "pageBreakAfter": true
+    },
+    {
+      "text": " By",
+      "startMs": 38440,
+      "endMs": 38500
+    },
+    {
+      "text": " topic,",
+      "startMs": 38500,
+      "endMs": 39220
+    },
+    {
+      "text": " Array",
+      "startMs": 39220,
+      "endMs": 39460
+    },
+    {
+      "text": " leads",
+      "startMs": 39460,
+      "endMs": 39720
+    },
+    {
+      "text": " by",
+      "startMs": 39720,
+      "endMs": 39960
+    },
+    {
+      "text": " a",
+      "startMs": 39960,
+      "endMs": 40040
+    },
+    {
+      "text": " mile,",
+      "startMs": 40040,
+      "endMs": 40270
+    },
+    {
+      "text": " with",
+      "startMs": 40270,
+      "endMs": 40850
+    },
+    {
+      "text": " Hash",
+      "startMs": 40850,
+      "endMs": 41040
+    },
+    {
+      "text": " Table",
+      "startMs": 41040,
+      "endMs": 41400
+    },
+    {
+      "text": " and",
+      "startMs": 41400,
+      "endMs": 41620
+    },
+    {
+      "text": " String",
+      "startMs": 41620,
+      "endMs": 42060
+    },
+    {
+      "text": " behind",
+      "startMs": 42060,
+      "endMs": 42490
+    },
+    {
+      "text": " it.",
+      "startMs": 42490,
+      "endMs": 42870,
+      "pageBreakAfter": true
+    },
+    {
+      "text": " Every",
+      "startMs": 42870,
+      "endMs": 43220
+    },
+    {
+      "text": " company's",
+      "startMs": 43220,
+      "endMs": 43910
+    },
+    {
+      "text": " questions,",
+      "startMs": 43910,
+      "endMs": 44530
+    },
+    {
+      "text": " in",
+      "startMs": 44530,
+      "endMs": 44670
+    },
+    {
+      "text": " one",
+      "startMs": 44670,
+      "endMs": 44920
+    },
+    {
+      "text": " place.",
+      "startMs": 44920,
+      "endMs": 45720
+    },
+    {
+      "text": " Try",
+      "startMs": 45720,
+      "endMs": 45840
+    },
+    {
+      "text": " Vantage",
+      "startMs": 45840,
+      "endMs": 46670
+    },
+    {
+      "text": " free",
+      "startMs": 46670,
+      "endMs": 47140
+    },
+    {
+      "text": " for",
+      "startMs": 47140,
+      "endMs": 47480
+    },
+    {
+      "text": " 3",
+      "startMs": 47480,
+      "endMs": 48100
+    },
+    {
+      "text": " days",
+      "startMs": 48100,
+      "endMs": 48550
+    },
+    {
+      "text": " at",
+      "startMs": 48550,
+      "endMs": 48780
+    },
+    {
+      "text": " vantageprep.dev.",
+      "startMs": 48780,
+      "endMs": 49610,
+      "pageBreakAfter": true
+    }
+  ]
+}

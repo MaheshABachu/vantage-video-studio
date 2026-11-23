@@ -232,6 +232,13 @@ export function validate(briefId: string): { errors: string[]; warnings: string[
     if (sc.type === "captureFocus" && sc.caption) texts.push({ where: `scene ${i} caption`, text: sc.caption });
     if (sc.type === "rankedList") texts.push({ where: `scene ${i} title`, text: sc.title });
     if (sc.type === "adCard") texts.push({ where: `scene ${i} ad`, text: [sc.headline, sc.subline ?? ""].join(" ") });
+    if (sc.type === "statCallout") {
+      if (sc.labels && sc.labels.length !== sc.factIds.length) errors.push(`scene ${i} (statCallout): labels needs one entry per fact`);
+      sc.factIds.forEach((id, k) => {
+        const label = sc.labels?.[k] ?? facts.get(id)?.label;
+        if (label) texts.push({ where: `scene ${i} stat label ${k}`, text: label });
+      });
+    }
   });
 
   for (const { where, text } of texts) {

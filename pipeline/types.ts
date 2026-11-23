@@ -98,8 +98,8 @@ export const Scene = z.discriminatedUnion("type", [
     focusIndex: z.number().int().min(0).optional(),
     caption: z.string().optional(),
   }),
-  /** Big animated numbers. */
-  z.object({ type: z.literal("statCallout"), factIds: z.array(z.string()).min(1).max(3) }),
+  /** Big animated numbers. `labels` (one per fact) override the on-screen label; default = fact label. */
+  z.object({ type: z.literal("statCallout"), factIds: z.array(z.string()).min(1).max(3), labels: z.array(z.string()).optional() }),
   /** Rebuilt natively in Vantage style. */
   z.object({ type: z.literal("rankedList"), title: z.string(), factIds: z.array(z.string()).min(1).max(7) }),
   /** Single question: title, difficulty, topics, frequency. */
@@ -114,6 +114,8 @@ export const VideoScript = z
     title: z.string().min(1),
     /** Per-video theme (Vantage has light and dark). */
     theme: z.enum(["light", "dark"]).default("dark"),
+    /** Company the video is about (sets the accent hue, as on the site). Omit for cross-company videos. */
+    company: z.string().optional(),
     scenes: z.array(Scene).min(2),
     sceneNarration: z.array(z.string()),
     captions: z.object({
