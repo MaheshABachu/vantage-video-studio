@@ -1,0 +1,15 @@
+{
+  "status": "scripted",
+  "updatedAt": "2026-11-23T21:42:11.037Z",
+  "steps": {
+    "queries": {
+      "doneAt": "2026-11-23T21:42:11.037Z"
+    },
+    "capture": {
+      "doneAt": "2026-11-23T21:41:38.505Z"
+    },
+    "01-validate": {
+      "doneAt": "2026-11-23T21:42:08.251Z"
+    }
+  }
+}

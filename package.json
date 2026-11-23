@@ -33,6 +33,10 @@
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc && tsc -p pipeline",
-    "config": "tsx pipeline/config.ts"
+    "config": "tsx pipeline/config.ts",
+    "brief": "tsx pipeline/brief.ts",
+    "queries": "tsx pipeline/run-queries.ts",
+    "capture": "tsx pipeline/capture.ts",
+    "validate": "tsx pipeline/steps/01-validate.ts"
   }
 }

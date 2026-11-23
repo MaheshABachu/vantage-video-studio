@@ -1,3 +1,18 @@
 {
-  "topics": []
+  "topics": [
+    {
+      "briefId": "2026-11-23-google-top-questions",
+      "idea": "Most asked Google questions and the data around it",
+      "pillar": "Company question intel",
+      "company": "Google",
+      "date": "2026-11-23"
+    },
+    {
+      "briefId": "2026-11-23-amazon-top-30-days",
+      "idea": "Top Amazon questions in the last 30 days",
+      "pillar": "Company question intel",
+      "company": "Amazon",
+      "date": "2026-11-23"
+    }
+  ]
 }

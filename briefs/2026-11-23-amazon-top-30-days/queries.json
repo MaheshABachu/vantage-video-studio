@@ -1,0 +1,287 @@
+{
+  "results": {
+    "count": {
+      "purpose": "Header: Amazon questions in the last 30 days (+ all time)",
+      "named": "company_question_count",
+      "params": {
+        "company": "Amazon",
+        "window": "30days"
+      },
+      "provenance": "SELECT c.name AS company,\n       count(DISTINCT cq.question_id) FILTER (WHERE cq.time_window = '30days') AS questions_in_window,\n       count(DISTINCT cq.question_id) AS questions_all_windows,\n       count(DISTINCT cq.question_id) FILTER (WHERE cq.time_window = '30days') AS asked_last_30_days\nFROM lc_companies c\nJOIN lc_company_questions cq ON cq.company_id = c.id\nWHERE c.name_lower = lower('Amazon')\nGROUP BY c.name",
+      "ranAt": "2026-11-23T21:53:24.383Z",
+      "rows": [
+        {
+          "company": "Amazon",
+          "questions_in_window": "171",
+          "questions_all_windows": "2011",
+          "asked_last_30_days": "171"
+        }
+      ]
+    },
+    "top30": {
+      "purpose": "Top Amazon questions by frequency, last 30 days (matches the list)",
+      "named": "top_questions",
+      "params": {
+        "company": "Amazon",
+        "window": "30days",
+        "limit": 10
+      },
+      "provenance": "SELECT row_number() OVER (ORDER BY cq.frequency_score DESC, q.title) AS rank,\n       q.title, q.slug, q.difficulty,\n       round(cq.frequency_score::numeric, 1) AS frequency,\n       coalesce(q.is_premium, false) AS is_premium,\n       coalesce((SELECT array_agg(t.name ORDER BY t.name)\n                 FROM lc_question_topics qt JOIN lc_topics t ON t.id = qt.topic_id\n                 WHERE qt.question_id = q.id), '{}') AS topics\nFROM lc_companies c\nJOIN lc_company_questions cq ON cq.company_id = c.id\nJOIN lc_questions q ON q.id = cq.question_id\nWHERE c.name_lower = lower('Amazon') AND cq.time_window = '30days'\n  AND (NOT 'false'::boolean OR coalesce(q.is_premium, false) = false)\nORDER BY cq.frequency_score DESC, q.title\nLIMIT 10",
+      "ranAt": "2026-11-23T21:53:25.560Z",
+      "rows": [
+        {
+          "rank": "1",
+          "title": "Two Sum",
+          "slug": "two-sum",
+          "difficulty": "easy",
+          "frequency": "100.0",
+          "is_premium": false,
+          "topics": [
+            "Array",
+            "Hash Table"
+          ]
+        },
+        {
+          "rank": "2",
+          "title": "Maximum Coins From K Consecutive Bags",
+          "slug": "maximum-coins-from-k-consecutive-bags",
+          "difficulty": "medium",
+          "frequency": "88.4",
+          "is_premium": false,
+          "topics": [
+            "Array",
+            "Binary Search",
+            "Greedy",
+            "Prefix Sum",
+            "Sliding Window",
+            "Sorting"
+          ]
+        },
+        {
+          "rank": "3",
+          "title": "Longest Substring Without Repeating Characters",
+          "slug": "longest-substring-without-repeating-characters",
+          "difficulty": "medium",
+          "frequency": "84.9",
+          "is_premium": false,
+          "topics": [
+            "Hash Table",
+            "Sliding Window",
+            "String"
+          ]
+        },
+        {
+          "rank": "4",
+          "title": "Trapping Rain Water",
+          "slug": "trapping-rain-water",
+          "difficulty": "hard",
+          "frequency": "80.7",
+          "is_premium": false,
+          "topics": [
+            "Array",
+            "Dynamic Programming",
+            "Monotonic Stack",
+            "Stack",
+            "Two Pointers"
+          ]
+        },
+        {
+          "rank": "5",
+          "title": "Group Anagrams",
+          "slug": "group-anagrams",
+          "difficulty": "medium",
+          "frequency": "78.4",
+          "is_premium": false,
+          "topics": [
+            "Array",
+            "Hash Table",
+            "Sorting",
+            "String"
+          ]
+        },
+        {
+          "rank": "6",
+          "title": "Container With Most Water",
+          "slug": "container-with-most-water",
+          "difficulty": "medium",
+          "frequency": "75.8",
+          "is_premium": false,
+          "topics": [
+            "Array",
+            "Greedy",
+            "Two Pointers"
+          ]
+        },
+        {
+          "rank": "7",
+          "title": "Merge Intervals",
+          "slug": "merge-intervals",
+          "difficulty": "medium",
+          "frequency": "75.8",
+          "is_premium": false,
+          "topics": [
+            "Array",
+            "Quicksort",
+            "Sorting"
+          ]
+        },
+        {
+          "rank": "8",
+          "title": "Rotting Oranges",
+          "slug": "rotting-oranges",
+          "difficulty": "medium",
+          "frequency": "75.8",
+          "is_premium": false,
+          "topics": [
+            "Array",
+            "Breadth-First Search",
+            "Matrix"
+          ]
+        },
+        {
+          "rank": "9",
+          "title": "Top K Frequent Elements",
+          "slug": "top-k-frequent-elements",
+          "difficulty": "medium",
+          "frequency": "72.9",
+          "is_premium": false,
+          "topics": [
+            "Array",
+            "Bucket Sort",
+            "Counting",
+            "Divide and Conquer",
+            "Hash Table",
+            "Heap (Priority Queue)",
+            "Quickselect",
+            "Sorting"
+          ]
+        },
+        {
+          "rank": "10",
+          "title": "3Sum",
+          "slug": "3sum",
+          "difficulty": "medium",
+          "frequency": "69.6",
+          "is_premium": false,
+          "topics": [
+            "Array",
+            "Sorting",
+            "Two Pointers"
+          ]
+        }
+      ]
+    },
+    "mix30": {
+      "purpose": "Easy/Medium/Hard mix, last 30 days",
+      "named": "difficulty_mix",
+      "params": {
+        "company": "Amazon",
+        "window": "30days"
+      },
+      "provenance": "SELECT q.difficulty,\n       count(*) AS questions,\n       round(100.0 * count(*) / sum(count(*)) OVER (), 1) AS pct\nFROM lc_companies c\nJOIN lc_company_questions cq ON cq.company_id = c.id\nJOIN lc_questions q ON q.id = cq.question_id\nWHERE c.name_lower = lower('Amazon') AND cq.time_window = '30days' AND q.difficulty IS NOT NULL\nGROUP BY q.difficulty\nORDER BY array_position(ARRAY['easy','medium','hard'], q.difficulty)",
+      "ranAt": "2026-11-23T21:53:26.581Z",
+      "rows": [
+        {
+          "difficulty": "easy",
+          "questions": "50",
+          "pct": "29.2"
+        },
+        {
+          "difficulty": "medium",
+          "questions": "99",
+          "pct": "57.9"
+        },
+        {
+          "difficulty": "hard",
+          "questions": "22",
+          "pct": "12.9"
+        }
+      ]
+    },
+    "topics30": {
+      "purpose": "Topic Chart scores, last 30 days",
+      "named": "top_topics",
+      "params": {
+        "company": "Amazon",
+        "window": "30days",
+        "limit": 5
+      },
+      "provenance": "WITH raw AS (\n  SELECT t.name AS topic,\n         sum(cq.frequency_score / 100.0 * CASE q.difficulty WHEN 'easy' THEN 1 WHEN 'medium' THEN 2 WHEN 'hard' THEN 3 ELSE 1 END) AS raw_score,\n         count(DISTINCT q.id) AS questions\n  FROM lc_companies c\n  JOIN lc_company_questions cq ON cq.company_id = c.id\n  JOIN lc_questions q ON q.id = cq.question_id\n  JOIN lc_question_topics qt ON qt.question_id = q.id\n  JOIN lc_topics t ON t.id = qt.topic_id\n  WHERE c.name_lower = lower('Amazon') AND cq.time_window = '30days'\n  GROUP BY t.name\n)\nSELECT topic, round((100 * raw_score / max(raw_score) OVER ())::numeric, 0) AS score, questions\nFROM raw\nORDER BY raw_score DESC\nLIMIT 5",
+      "ranAt": "2026-11-23T21:53:27.587Z",
+      "rows": [
+        {
+          "topic": "Array",
+          "score": "100",
+          "questions": "100"
+        },
+        {
+          "topic": "Hash Table",
+          "score": "39",
+          "questions": "41"
+        },
+        {
+          "topic": "String",
+          "score": "38",
+          "questions": "42"
+        },
+        {
+          "topic": "Sorting",
+          "score": "28",
+          "questions": "29"
+        },
+        {
+          "topic": "Dynamic Programming",
+          "score": "27",
+          "questions": "25"
+        }
+      ]
+    },
+    "movers": {
+      "purpose": "Questions rising in the last 30 days vs all time",
+      "named": "frequency_movers",
+      "params": {
+        "company": "Amazon",
+        "limit": 5
+      },
+      "provenance": "SELECT q.title, q.difficulty,\n       round(r.frequency_score::numeric, 1) AS freq_30d,\n       round(coalesce(a.frequency_score, 0)::numeric, 1) AS freq_all_time,\n       round((r.frequency_score - coalesce(a.frequency_score, 0))::numeric, 1) AS delta\nFROM lc_companies c\nJOIN lc_company_questions r ON r.company_id = c.id AND r.time_window = '30days'\nJOIN lc_questions q ON q.id = r.question_id\nLEFT JOIN lc_company_questions a ON a.company_id = c.id AND a.question_id = r.question_id AND a.time_window = 'all_time'\nWHERE c.name_lower = lower('Amazon')\nORDER BY delta DESC, q.title\nLIMIT 5",
+      "ranAt": "2026-11-23T21:53:28.629Z",
+      "rows": [
+        {
+          "title": "Maximum Coins From K Consecutive Bags",
+          "difficulty": "medium",
+          "freq_30d": "88.4",
+          "freq_all_time": "47.3",
+          "delta": "41.1"
+        },
+        {
+          "title": "Longest Substring of One Repeating Character",
+          "difficulty": "hard",
+          "freq_30d": "39.1",
+          "freq_all_time": "5.0",
+          "delta": "34.1"
+        },
+        {
+          "title": "Widest Possible Fence",
+          "difficulty": "medium",
+          "freq_30d": "39.1",
+          "freq_all_time": "5.0",
+          "delta": "34.1"
+        },
+        {
+          "title": "Number of Unique XOR Triplets II",
+          "difficulty": "medium",
+          "freq_30d": "39.1",
+          "freq_all_time": "7.2",
+          "delta": "31.9"
+        },
+        {
+          "title": "Remove Methods From Project",
+          "difficulty": "medium",
+          "freq_30d": "39.1",
+          "freq_all_time": "7.2",
+          "delta": "31.9"
+        }
+      ]
+    }
+  }
+}

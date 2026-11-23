@@ -1,0 +1,304 @@
+{
+  "results": {
+    "count": {
+      "purpose": "Header: Google questions in all time + last 30 days",
+      "named": "company_question_count",
+      "params": {
+        "company": "Google",
+        "window": "all_time"
+      },
+      "provenance": "SELECT c.name AS company,\n       count(DISTINCT cq.question_id) FILTER (WHERE cq.time_window = 'all_time') AS questions_in_window,\n       count(DISTINCT cq.question_id) AS questions_all_windows,\n       count(DISTINCT cq.question_id) FILTER (WHERE cq.time_window = '30days') AS asked_last_30_days\nFROM lc_companies c\nJOIN lc_company_questions cq ON cq.company_id = c.id\nWHERE c.name_lower = lower('Google')\nGROUP BY c.name",
+      "ranAt": "2026-11-23T21:39:00.442Z",
+      "rows": [
+        {
+          "company": "Google",
+          "questions_in_window": "2344",
+          "questions_all_windows": "2344",
+          "asked_last_30_days": "183"
+        }
+      ]
+    },
+    "top": {
+      "purpose": "Top Google questions by frequency, all time (matches the list)",
+      "named": "top_questions",
+      "params": {
+        "company": "Google",
+        "window": "all_time",
+        "limit": 10
+      },
+      "provenance": "SELECT row_number() OVER (ORDER BY cq.frequency_score DESC, q.title) AS rank,\n       q.title, q.slug, q.difficulty,\n       round(cq.frequency_score::numeric, 1) AS frequency,\n       coalesce(q.is_premium, false) AS is_premium,\n       coalesce((SELECT array_agg(t.name ORDER BY t.name)\n                 FROM lc_question_topics qt JOIN lc_topics t ON t.id = qt.topic_id\n                 WHERE qt.question_id = q.id), '{}') AS topics\nFROM lc_companies c\nJOIN lc_company_questions cq ON cq.company_id = c.id\nJOIN lc_questions q ON q.id = cq.question_id\nWHERE c.name_lower = lower('Google') AND cq.time_window = 'all_time'\n  AND (NOT 'false'::boolean OR coalesce(q.is_premium, false) = false)\nORDER BY cq.frequency_score DESC, q.title\nLIMIT 10",
+      "ranAt": "2026-11-23T21:39:01.641Z",
+      "rows": [
+        {
+          "rank": "1",
+          "title": "Two Sum",
+          "slug": "two-sum",
+          "difficulty": "easy",
+          "frequency": "100.0",
+          "is_premium": false,
+          "topics": [
+            "Array",
+            "Hash Table"
+          ]
+        },
+        {
+          "rank": "2",
+          "title": "Add Two Numbers",
+          "slug": "add-two-numbers",
+          "difficulty": "medium",
+          "frequency": "78.6",
+          "is_premium": false,
+          "topics": [
+            "Linked List",
+            "Math",
+            "Recursion"
+          ]
+        },
+        {
+          "rank": "3",
+          "title": "Median of Two Sorted Arrays",
+          "slug": "median-of-two-sorted-arrays",
+          "difficulty": "hard",
+          "frequency": "73.9",
+          "is_premium": false,
+          "topics": [
+            "Array",
+            "Binary Search",
+            "Divide and Conquer"
+          ]
+        },
+        {
+          "rank": "4",
+          "title": "Trapping Rain Water",
+          "slug": "trapping-rain-water",
+          "difficulty": "hard",
+          "frequency": "73.9",
+          "is_premium": false,
+          "topics": [
+            "Array",
+            "Dynamic Programming",
+            "Monotonic Stack",
+            "Stack",
+            "Two Pointers"
+          ]
+        },
+        {
+          "rank": "5",
+          "title": "Longest Common Prefix",
+          "slug": "longest-common-prefix",
+          "difficulty": "easy",
+          "frequency": "73.2",
+          "is_premium": false,
+          "topics": [
+            "Array",
+            "String",
+            "Trie"
+          ]
+        },
+        {
+          "rank": "6",
+          "title": "Palindrome Number",
+          "slug": "palindrome-number",
+          "difficulty": "easy",
+          "frequency": "73.2",
+          "is_premium": false,
+          "topics": [
+            "Math"
+          ]
+        },
+        {
+          "rank": "7",
+          "title": "Longest Substring Without Repeating Characters",
+          "slug": "longest-substring-without-repeating-characters",
+          "difficulty": "medium",
+          "frequency": "72.5",
+          "is_premium": false,
+          "topics": [
+            "Hash Table",
+            "Sliding Window",
+            "String"
+          ]
+        },
+        {
+          "rank": "8",
+          "title": "3Sum",
+          "slug": "3sum",
+          "difficulty": "medium",
+          "frequency": "72.3",
+          "is_premium": false,
+          "topics": [
+            "Array",
+            "Sorting",
+            "Two Pointers"
+          ]
+        },
+        {
+          "rank": "9",
+          "title": "Best Time to Buy and Sell Stock",
+          "slug": "best-time-to-buy-and-sell-stock",
+          "difficulty": "easy",
+          "frequency": "71.7",
+          "is_premium": false,
+          "topics": [
+            "Array",
+            "Dynamic Programming"
+          ]
+        },
+        {
+          "rank": "10",
+          "title": "Merge Sorted Array",
+          "slug": "merge-sorted-array",
+          "difficulty": "easy",
+          "frequency": "71.4",
+          "is_premium": false,
+          "topics": [
+            "Array",
+            "Sorting",
+            "Two Pointers"
+          ]
+        }
+      ]
+    },
+    "top30": {
+      "purpose": "Top Google questions in the last 30 days",
+      "named": "top_questions",
+      "params": {
+        "company": "Google",
+        "window": "30days",
+        "limit": 5
+      },
+      "provenance": "SELECT row_number() OVER (ORDER BY cq.frequency_score DESC, q.title) AS rank,\n       q.title, q.slug, q.difficulty,\n       round(cq.frequency_score::numeric, 1) AS frequency,\n       coalesce(q.is_premium, false) AS is_premium,\n       coalesce((SELECT array_agg(t.name ORDER BY t.name)\n                 FROM lc_question_topics qt JOIN lc_topics t ON t.id = qt.topic_id\n                 WHERE qt.question_id = q.id), '{}') AS topics\nFROM lc_companies c\nJOIN lc_company_questions cq ON cq.company_id = c.id\nJOIN lc_questions q ON q.id = cq.question_id\nWHERE c.name_lower = lower('Google') AND cq.time_window = '30days'\n  AND (NOT 'false'::boolean OR coalesce(q.is_premium, false) = false)\nORDER BY cq.frequency_score DESC, q.title\nLIMIT 5",
+      "ranAt": "2026-11-23T21:39:02.663Z",
+      "rows": [
+        {
+          "rank": "1",
+          "title": "Two Sum",
+          "slug": "two-sum",
+          "difficulty": "easy",
+          "frequency": "100.0",
+          "is_premium": false,
+          "topics": [
+            "Array",
+            "Hash Table"
+          ]
+        },
+        {
+          "rank": "2",
+          "title": "Add Two Numbers",
+          "slug": "add-two-numbers",
+          "difficulty": "medium",
+          "frequency": "72.8",
+          "is_premium": false,
+          "topics": [
+            "Linked List",
+            "Math",
+            "Recursion"
+          ]
+        },
+        {
+          "rank": "3",
+          "title": "3Sum",
+          "slug": "3sum",
+          "difficulty": "medium",
+          "frequency": "66.8",
+          "is_premium": false,
+          "topics": [
+            "Array",
+            "Sorting",
+            "Two Pointers"
+          ]
+        },
+        {
+          "rank": "4",
+          "title": "Best Time to Buy and Sell Stock",
+          "slug": "best-time-to-buy-and-sell-stock",
+          "difficulty": "easy",
+          "frequency": "65.3",
+          "is_premium": false,
+          "topics": [
+            "Array",
+            "Dynamic Programming"
+          ]
+        },
+        {
+          "rank": "5",
+          "title": "Longest Substring Without Repeating Characters",
+          "slug": "longest-substring-without-repeating-characters",
+          "difficulty": "medium",
+          "frequency": "63.7",
+          "is_premium": false,
+          "topics": [
+            "Hash Table",
+            "Sliding Window",
+            "String"
+          ]
+        }
+      ]
+    },
+    "mix": {
+      "purpose": "Easy/Medium/Hard mix, all time",
+      "named": "difficulty_mix",
+      "params": {
+        "company": "Google",
+        "window": "all_time"
+      },
+      "provenance": "SELECT q.difficulty,\n       count(*) AS questions,\n       round(100.0 * count(*) / sum(count(*)) OVER (), 1) AS pct\nFROM lc_companies c\nJOIN lc_company_questions cq ON cq.company_id = c.id\nJOIN lc_questions q ON q.id = cq.question_id\nWHERE c.name_lower = lower('Google') AND cq.time_window = 'all_time' AND q.difficulty IS NOT NULL\nGROUP BY q.difficulty\nORDER BY array_position(ARRAY['easy','medium','hard'], q.difficulty)",
+      "ranAt": "2026-11-23T21:39:03.559Z",
+      "rows": [
+        {
+          "difficulty": "easy",
+          "questions": "616",
+          "pct": "26.3"
+        },
+        {
+          "difficulty": "medium",
+          "questions": "1223",
+          "pct": "52.2"
+        },
+        {
+          "difficulty": "hard",
+          "questions": "505",
+          "pct": "21.5"
+        }
+      ]
+    },
+    "topics": {
+      "purpose": "Topic Chart scores, all time",
+      "named": "top_topics",
+      "params": {
+        "company": "Google",
+        "window": "all_time",
+        "limit": 5
+      },
+      "provenance": "WITH raw AS (\n  SELECT t.name AS topic,\n         sum(cq.frequency_score / 100.0 * CASE q.difficulty WHEN 'easy' THEN 1 WHEN 'medium' THEN 2 WHEN 'hard' THEN 3 ELSE 1 END) AS raw_score,\n         count(DISTINCT q.id) AS questions\n  FROM lc_companies c\n  JOIN lc_company_questions cq ON cq.company_id = c.id\n  JOIN lc_questions q ON q.id = cq.question_id\n  JOIN lc_question_topics qt ON qt.question_id = q.id\n  JOIN lc_topics t ON t.id = qt.topic_id\n  WHERE c.name_lower = lower('Google') AND cq.time_window = 'all_time'\n  GROUP BY t.name\n)\nSELECT topic, round((100 * raw_score / max(raw_score) OVER ())::numeric, 0) AS score, questions\nFROM raw\nORDER BY raw_score DESC\nLIMIT 5",
+      "ranAt": "2026-11-23T21:39:04.576Z",
+      "rows": [
+        {
+          "topic": "Array",
+          "score": "100",
+          "questions": "1319"
+        },
+        {
+          "topic": "String",
+          "score": "38",
+          "questions": "544"
+        },
+        {
+          "topic": "Dynamic Programming",
+          "score": "36",
+          "questions": "400"
+        },
+        {
+          "topic": "Hash Table",
+          "score": "36",
+          "questions": "508"
+        },
+        {
+          "topic": "Math",
+          "score": "26",
+          "questions": "395"
+        }
+      ]
+    }
+  }
+}

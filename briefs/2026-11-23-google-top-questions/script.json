@@ -1,0 +1,31 @@
+{
+  "title": "Google's most asked coding questions",
+  "theme": "dark",
+  "scenes": [
+    { "type": "hook", "text": "Google: 2,344 tagged questions. These come up most." },
+    { "type": "captureFocus", "captureId": "google-all-time", "focusIndex": 1, "caption": "Google · all time · sorted by frequency" },
+    { "type": "rankedList", "title": "Google's top 5 by frequency", "factIds": ["q1.title", "q2.title", "q3.title", "q4.title", "q5.title"] },
+    { "type": "questionCard", "factIds": ["q3.title"] },
+    { "type": "statCallout", "factIds": ["mix.medium.pct", "mix.hard.pct"] },
+    { "type": "captureFocus", "captureId": "google-all-time", "focusIndex": 2, "caption": "Array leads the Topic Chart" },
+    { "type": "statCallout", "factIds": ["count.last_30_days"] },
+    { "type": "adCard", "headline": "Every company's questions. One place.", "subline": "Try Vantage free for 3 days — vantageprep.dev" }
+  ],
+  "sceneNarration": [
+    "Google has 2,344 interview questions on record. Here are the ones that come up most.",
+    "This is the real list on Vantage, Google, all time, sorted by frequency.",
+    "Number one is Two Sum. Then Add Two Numbers, Median of Two Sorted Arrays, Trapping Rain Water, and Longest Common Prefix.",
+    "Two of the top four are Hard. So don't skip the hard ones.",
+    "Across every Google question, 52.2 percent are Medium and 21.5 percent are Hard.",
+    "By topic, Array dominates. String and Dynamic Programming come next.",
+    "And 183 of these were reported in just the last 30 days.",
+    "Every company's questions, in one place. Try Vantage free for 3 days at vantageprep dot dev."
+  ],
+  "captions": {
+    "tiktok": "Google's most frequently reported coding questions, straight from the data. Which one have you seen? Try Vantage free for 3 days — vantageprep.dev",
+    "instagram": "The questions Google asks most, ranked by frequency 📊 Save this for your next prep session. Try Vantage free for 3 days — link: vantageprep.dev",
+    "youtubeTitle": "Google's Most Asked Coding Interview Questions (Ranked by Frequency)",
+    "youtubeDescription": "Google's top questions by frequency, its difficulty mix and top topics — pulled from Vantage's company question bank. Try Vantage free for 3 days at vantageprep.dev."
+  },
+  "hashtags": ["#leetcode", "#codinginterview", "#google", "#softwareengineer", "#csstudent", "#techinterview"]
+}

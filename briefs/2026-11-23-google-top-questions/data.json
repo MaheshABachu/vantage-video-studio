@@ -1,0 +1,342 @@
+{
+  "facts": [
+    {
+      "id": "count.all_time",
+      "label": "Google questions in the bank, all time",
+      "value": 2344,
+      "source": {
+        "kind": "sql",
+        "query": "SELECT c.name AS company,\n       count(DISTINCT cq.question_id) FILTER (WHERE cq.time_window = 'all_time') AS questions_in_window,\n       count(DISTINCT cq.question_id) AS questions_all_windows,\n       count(DISTINCT cq.question_id) FILTER (WHERE cq.time_window = '30days') AS asked_last_30_days\nFROM lc_companies c\nJOIN lc_company_questions cq ON cq.company_id = c.id\nWHERE c.name_lower = lower('Google')\nGROUP BY c.name",
+        "ranAt": "2026-11-23T21:39:00.442Z"
+      }
+    },
+    {
+      "id": "count.last_30_days",
+      "label": "Google questions reported in the last 30 days",
+      "value": 183,
+      "source": {
+        "kind": "sql",
+        "query": "SELECT c.name AS company,\n       count(DISTINCT cq.question_id) FILTER (WHERE cq.time_window = 'all_time') AS questions_in_window,\n       count(DISTINCT cq.question_id) AS questions_all_windows,\n       count(DISTINCT cq.question_id) FILTER (WHERE cq.time_window = '30days') AS asked_last_30_days\nFROM lc_companies c\nJOIN lc_company_questions cq ON cq.company_id = c.id\nWHERE c.name_lower = lower('Google')\nGROUP BY c.name",
+        "ranAt": "2026-11-23T21:39:00.442Z"
+      }
+    },
+    {
+      "id": "q1.title",
+      "label": "Google #1 by frequency (all time)",
+      "value": "Two Sum",
+      "source": {
+        "kind": "sql",
+        "query": "SELECT row_number() OVER (ORDER BY cq.frequency_score DESC, q.title) AS rank,\n       q.title, q.slug, q.difficulty,\n       round(cq.frequency_score::numeric, 1) AS frequency,\n       coalesce(q.is_premium, false) AS is_premium,\n       coalesce((SELECT array_agg(t.name ORDER BY t.name)\n                 FROM lc_question_topics qt JOIN lc_topics t ON t.id = qt.topic_id\n                 WHERE qt.question_id = q.id), '{}') AS topics\nFROM lc_companies c\nJOIN lc_company_questions cq ON cq.company_id = c.id\nJOIN lc_questions q ON q.id = cq.question_id\nWHERE c.name_lower = lower('Google') AND cq.time_window = 'all_time'\n  AND (NOT 'false'::boolean OR coalesce(q.is_premium, false) = false)\nORDER BY cq.frequency_score DESC, q.title\nLIMIT 10",
+        "ranAt": "2026-11-23T21:39:01.641Z"
+      }
+    },
+    {
+      "id": "q1.difficulty",
+      "label": "difficulty",
+      "value": "easy",
+      "source": {
+        "kind": "sql",
+        "query": "SELECT row_number() OVER (ORDER BY cq.frequency_score DESC, q.title) AS rank,\n       q.title, q.slug, q.difficulty,\n       round(cq.frequency_score::numeric, 1) AS frequency,\n       coalesce(q.is_premium, false) AS is_premium,\n       coalesce((SELECT array_agg(t.name ORDER BY t.name)\n                 FROM lc_question_topics qt JOIN lc_topics t ON t.id = qt.topic_id\n                 WHERE qt.question_id = q.id), '{}') AS topics\nFROM lc_companies c\nJOIN lc_company_questions cq ON cq.company_id = c.id\nJOIN lc_questions q ON q.id = cq.question_id\nWHERE c.name_lower = lower('Google') AND cq.time_window = 'all_time'\n  AND (NOT 'false'::boolean OR coalesce(q.is_premium, false) = false)\nORDER BY cq.frequency_score DESC, q.title\nLIMIT 10",
+        "ranAt": "2026-11-23T21:39:01.641Z"
+      }
+    },
+    {
+      "id": "q1.frequency",
+      "label": "frequency score %",
+      "value": 100,
+      "source": {
+        "kind": "sql",
+        "query": "SELECT row_number() OVER (ORDER BY cq.frequency_score DESC, q.title) AS rank,\n       q.title, q.slug, q.difficulty,\n       round(cq.frequency_score::numeric, 1) AS frequency,\n       coalesce(q.is_premium, false) AS is_premium,\n       coalesce((SELECT array_agg(t.name ORDER BY t.name)\n                 FROM lc_question_topics qt JOIN lc_topics t ON t.id = qt.topic_id\n                 WHERE qt.question_id = q.id), '{}') AS topics\nFROM lc_companies c\nJOIN lc_company_questions cq ON cq.company_id = c.id\nJOIN lc_questions q ON q.id = cq.question_id\nWHERE c.name_lower = lower('Google') AND cq.time_window = 'all_time'\n  AND (NOT 'false'::boolean OR coalesce(q.is_premium, false) = false)\nORDER BY cq.frequency_score DESC, q.title\nLIMIT 10",
+        "ranAt": "2026-11-23T21:39:01.641Z"
+      }
+    },
+    {
+      "id": "q1.topics",
+      "label": "topics",
+      "value": "Array, Hash Table",
+      "source": {
+        "kind": "sql",
+        "query": "SELECT row_number() OVER (ORDER BY cq.frequency_score DESC, q.title) AS rank,\n       q.title, q.slug, q.difficulty,\n       round(cq.frequency_score::numeric, 1) AS frequency,\n       coalesce(q.is_premium, false) AS is_premium,\n       coalesce((SELECT array_agg(t.name ORDER BY t.name)\n                 FROM lc_question_topics qt JOIN lc_topics t ON t.id = qt.topic_id\n                 WHERE qt.question_id = q.id), '{}') AS topics\nFROM lc_companies c\nJOIN lc_company_questions cq ON cq.company_id = c.id\nJOIN lc_questions q ON q.id = cq.question_id\nWHERE c.name_lower = lower('Google') AND cq.time_window = 'all_time'\n  AND (NOT 'false'::boolean OR coalesce(q.is_premium, false) = false)\nORDER BY cq.frequency_score DESC, q.title\nLIMIT 10",
+        "ranAt": "2026-11-23T21:39:01.641Z"
+      }
+    },
+    {
+      "id": "q2.title",
+      "label": "Google #2 by frequency (all time)",
+      "value": "Add Two Numbers",
+      "source": {
+        "kind": "sql",
+        "query": "SELECT row_number() OVER (ORDER BY cq.frequency_score DESC, q.title) AS rank,\n       q.title, q.slug, q.difficulty,\n       round(cq.frequency_score::numeric, 1) AS frequency,\n       coalesce(q.is_premium, false) AS is_premium,\n       coalesce((SELECT array_agg(t.name ORDER BY t.name)\n                 FROM lc_question_topics qt JOIN lc_topics t ON t.id = qt.topic_id\n                 WHERE qt.question_id = q.id), '{}') AS topics\nFROM lc_companies c\nJOIN lc_company_questions cq ON cq.company_id = c.id\nJOIN lc_questions q ON q.id = cq.question_id\nWHERE c.name_lower = lower('Google') AND cq.time_window = 'all_time'\n  AND (NOT 'false'::boolean OR coalesce(q.is_premium, false) = false)\nORDER BY cq.frequency_score DESC, q.title\nLIMIT 10",
+        "ranAt": "2026-11-23T21:39:01.641Z"
+      }
+    },
+    {
+      "id": "q2.difficulty",
+      "label": "difficulty",
+      "value": "medium",
+      "source": {
+        "kind": "sql",
+        "query": "SELECT row_number() OVER (ORDER BY cq.frequency_score DESC, q.title) AS rank,\n       q.title, q.slug, q.difficulty,\n       round(cq.frequency_score::numeric, 1) AS frequency,\n       coalesce(q.is_premium, false) AS is_premium,\n       coalesce((SELECT array_agg(t.name ORDER BY t.name)\n                 FROM lc_question_topics qt JOIN lc_topics t ON t.id = qt.topic_id\n                 WHERE qt.question_id = q.id), '{}') AS topics\nFROM lc_companies c\nJOIN lc_company_questions cq ON cq.company_id = c.id\nJOIN lc_questions q ON q.id = cq.question_id\nWHERE c.name_lower = lower('Google') AND cq.time_window = 'all_time'\n  AND (NOT 'false'::boolean OR coalesce(q.is_premium, false) = false)\nORDER BY cq.frequency_score DESC, q.title\nLIMIT 10",
+        "ranAt": "2026-11-23T21:39:01.641Z"
+      }
+    },
+    {
+      "id": "q2.frequency",
+      "label": "frequency score %",
+      "value": 78.6,
+      "source": {
+        "kind": "sql",
+        "query": "SELECT row_number() OVER (ORDER BY cq.frequency_score DESC, q.title) AS rank,\n       q.title, q.slug, q.difficulty,\n       round(cq.frequency_score::numeric, 1) AS frequency,\n       coalesce(q.is_premium, false) AS is_premium,\n       coalesce((SELECT array_agg(t.name ORDER BY t.name)\n                 FROM lc_question_topics qt JOIN lc_topics t ON t.id = qt.topic_id\n                 WHERE qt.question_id = q.id), '{}') AS topics\nFROM lc_companies c\nJOIN lc_company_questions cq ON cq.company_id = c.id\nJOIN lc_questions q ON q.id = cq.question_id\nWHERE c.name_lower = lower('Google') AND cq.time_window = 'all_time'\n  AND (NOT 'false'::boolean OR coalesce(q.is_premium, false) = false)\nORDER BY cq.frequency_score DESC, q.title\nLIMIT 10",
+        "ranAt": "2026-11-23T21:39:01.641Z"
+      }
+    },
+    {
+      "id": "q2.topics",
+      "label": "topics",
+      "value": "Linked List, Math, Recursion",
+      "source": {
+        "kind": "sql",
+        "query": "SELECT row_number() OVER (ORDER BY cq.frequency_score DESC, q.title) AS rank,\n       q.title, q.slug, q.difficulty,\n       round(cq.frequency_score::numeric, 1) AS frequency,\n       coalesce(q.is_premium, false) AS is_premium,\n       coalesce((SELECT array_agg(t.name ORDER BY t.name)\n                 FROM lc_question_topics qt JOIN lc_topics t ON t.id = qt.topic_id\n                 WHERE qt.question_id = q.id), '{}') AS topics\nFROM lc_companies c\nJOIN lc_company_questions cq ON cq.company_id = c.id\nJOIN lc_questions q ON q.id = cq.question_id\nWHERE c.name_lower = lower('Google') AND cq.time_window = 'all_time'\n  AND (NOT 'false'::boolean OR coalesce(q.is_premium, false) = false)\nORDER BY cq.frequency_score DESC, q.title\nLIMIT 10",
+        "ranAt": "2026-11-23T21:39:01.641Z"
+      }
+    },
+    {
+      "id": "q3.title",
+      "label": "Google #3 by frequency (all time)",
+      "value": "Median of Two Sorted Arrays",
+      "source": {
+        "kind": "sql",
+        "query": "SELECT row_number() OVER (ORDER BY cq.frequency_score DESC, q.title) AS rank,\n       q.title, q.slug, q.difficulty,\n       round(cq.frequency_score::numeric, 1) AS frequency,\n       coalesce(q.is_premium, false) AS is_premium,\n       coalesce((SELECT array_agg(t.name ORDER BY t.name)\n                 FROM lc_question_topics qt JOIN lc_topics t ON t.id = qt.topic_id\n                 WHERE qt.question_id = q.id), '{}') AS topics\nFROM lc_companies c\nJOIN lc_company_questions cq ON cq.company_id = c.id\nJOIN lc_questions q ON q.id = cq.question_id\nWHERE c.name_lower = lower('Google') AND cq.time_window = 'all_time'\n  AND (NOT 'false'::boolean OR coalesce(q.is_premium, false) = false)\nORDER BY cq.frequency_score DESC, q.title\nLIMIT 10",
+        "ranAt": "2026-11-23T21:39:01.641Z"
+      }
+    },
+    {
+      "id": "q3.difficulty",
+      "label": "difficulty",
+      "value": "hard",
+      "source": {
+        "kind": "sql",
+        "query": "SELECT row_number() OVER (ORDER BY cq.frequency_score DESC, q.title) AS rank,\n       q.title, q.slug, q.difficulty,\n       round(cq.frequency_score::numeric, 1) AS frequency,\n       coalesce(q.is_premium, false) AS is_premium,\n       coalesce((SELECT array_agg(t.name ORDER BY t.name)\n                 FROM lc_question_topics qt JOIN lc_topics t ON t.id = qt.topic_id\n                 WHERE qt.question_id = q.id), '{}') AS topics\nFROM lc_companies c\nJOIN lc_company_questions cq ON cq.company_id = c.id\nJOIN lc_questions q ON q.id = cq.question_id\nWHERE c.name_lower = lower('Google') AND cq.time_window = 'all_time'\n  AND (NOT 'false'::boolean OR coalesce(q.is_premium, false) = false)\nORDER BY cq.frequency_score DESC, q.title\nLIMIT 10",
+        "ranAt": "2026-11-23T21:39:01.641Z"
+      }
+    },
+    {
+      "id": "q3.frequency",
+      "label": "frequency score %",
+      "value": 73.9,
+      "source": {
+        "kind": "sql",
+        "query": "SELECT row_number() OVER (ORDER BY cq.frequency_score DESC, q.title) AS rank,\n       q.title, q.slug, q.difficulty,\n       round(cq.frequency_score::numeric, 1) AS frequency,\n       coalesce(q.is_premium, false) AS is_premium,\n       coalesce((SELECT array_agg(t.name ORDER BY t.name)\n                 FROM lc_question_topics qt JOIN lc_topics t ON t.id = qt.topic_id\n                 WHERE qt.question_id = q.id), '{}') AS topics\nFROM lc_companies c\nJOIN lc_company_questions cq ON cq.company_id = c.id\nJOIN lc_questions q ON q.id = cq.question_id\nWHERE c.name_lower = lower('Google') AND cq.time_window = 'all_time'\n  AND (NOT 'false'::boolean OR coalesce(q.is_premium, false) = false)\nORDER BY cq.frequency_score DESC, q.title\nLIMIT 10",
+        "ranAt": "2026-11-23T21:39:01.641Z"
+      }
+    },
+    {
+      "id": "q3.topics",
+      "label": "topics",
+      "value": "Array, Binary Search, Divide and Conquer",
+      "source": {
+        "kind": "sql",
+        "query": "SELECT row_number() OVER (ORDER BY cq.frequency_score DESC, q.title) AS rank,\n       q.title, q.slug, q.difficulty,\n       round(cq.frequency_score::numeric, 1) AS frequency,\n       coalesce(q.is_premium, false) AS is_premium,\n       coalesce((SELECT array_agg(t.name ORDER BY t.name)\n                 FROM lc_question_topics qt JOIN lc_topics t ON t.id = qt.topic_id\n                 WHERE qt.question_id = q.id), '{}') AS topics\nFROM lc_companies c\nJOIN lc_company_questions cq ON cq.company_id = c.id\nJOIN lc_questions q ON q.id = cq.question_id\nWHERE c.name_lower = lower('Google') AND cq.time_window = 'all_time'\n  AND (NOT 'false'::boolean OR coalesce(q.is_premium, false) = false)\nORDER BY cq.frequency_score DESC, q.title\nLIMIT 10",
+        "ranAt": "2026-11-23T21:39:01.641Z"
+      }
+    },
+    {
+      "id": "q4.title",
+      "label": "Google #4 by frequency (all time)",
+      "value": "Trapping Rain Water",
+      "source": {
+        "kind": "sql",
+        "query": "SELECT row_number() OVER (ORDER BY cq.frequency_score DESC, q.title) AS rank,\n       q.title, q.slug, q.difficulty,\n       round(cq.frequency_score::numeric, 1) AS frequency,\n       coalesce(q.is_premium, false) AS is_premium,\n       coalesce((SELECT array_agg(t.name ORDER BY t.name)\n                 FROM lc_question_topics qt JOIN lc_topics t ON t.id = qt.topic_id\n                 WHERE qt.question_id = q.id), '{}') AS topics\nFROM lc_companies c\nJOIN lc_company_questions cq ON cq.company_id = c.id\nJOIN lc_questions q ON q.id = cq.question_id\nWHERE c.name_lower = lower('Google') AND cq.time_window = 'all_time'\n  AND (NOT 'false'::boolean OR coalesce(q.is_premium, false) = false)\nORDER BY cq.frequency_score DESC, q.title\nLIMIT 10",
+        "ranAt": "2026-11-23T21:39:01.641Z"
+      }
+    },
+    {
+      "id": "q4.difficulty",
+      "label": "difficulty",
+      "value": "hard",
+      "source": {
+        "kind": "sql",
+        "query": "SELECT row_number() OVER (ORDER BY cq.frequency_score DESC, q.title) AS rank,\n       q.title, q.slug, q.difficulty,\n       round(cq.frequency_score::numeric, 1) AS frequency,\n       coalesce(q.is_premium, false) AS is_premium,\n       coalesce((SELECT array_agg(t.name ORDER BY t.name)\n                 FROM lc_question_topics qt JOIN lc_topics t ON t.id = qt.topic_id\n                 WHERE qt.question_id = q.id), '{}') AS topics\nFROM lc_companies c\nJOIN lc_company_questions cq ON cq.company_id = c.id\nJOIN lc_questions q ON q.id = cq.question_id\nWHERE c.name_lower = lower('Google') AND cq.time_window = 'all_time'\n  AND (NOT 'false'::boolean OR coalesce(q.is_premium, false) = false)\nORDER BY cq.frequency_score DESC, q.title\nLIMIT 10",
+        "ranAt": "2026-11-23T21:39:01.641Z"
+      }
+    },
+    {
+      "id": "q4.frequency",
+      "label": "frequency score %",
+      "value": 73.9,
+      "source": {
+        "kind": "sql",
+        "query": "SELECT row_number() OVER (ORDER BY cq.frequency_score DESC, q.title) AS rank,\n       q.title, q.slug, q.difficulty,\n       round(cq.frequency_score::numeric, 1) AS frequency,\n       coalesce(q.is_premium, false) AS is_premium,\n       coalesce((SELECT array_agg(t.name ORDER BY t.name)\n                 FROM lc_question_topics qt JOIN lc_topics t ON t.id = qt.topic_id\n                 WHERE qt.question_id = q.id), '{}') AS topics\nFROM lc_companies c\nJOIN lc_company_questions cq ON cq.company_id = c.id\nJOIN lc_questions q ON q.id = cq.question_id\nWHERE c.name_lower = lower('Google') AND cq.time_window = 'all_time'\n  AND (NOT 'false'::boolean OR coalesce(q.is_premium, false) = false)\nORDER BY cq.frequency_score DESC, q.title\nLIMIT 10",
+        "ranAt": "2026-11-23T21:39:01.641Z"
+      }
+    },
+    {
+      "id": "q4.topics",
+      "label": "topics",
+      "value": "Array, Dynamic Programming, Monotonic Stack, Stack, Two Pointers",
+      "source": {
+        "kind": "sql",
+        "query": "SELECT row_number() OVER (ORDER BY cq.frequency_score DESC, q.title) AS rank,\n       q.title, q.slug, q.difficulty,\n       round(cq.frequency_score::numeric, 1) AS frequency,\n       coalesce(q.is_premium, false) AS is_premium,\n       coalesce((SELECT array_agg(t.name ORDER BY t.name)\n                 FROM lc_question_topics qt JOIN lc_topics t ON t.id = qt.topic_id\n                 WHERE qt.question_id = q.id), '{}') AS topics\nFROM lc_companies c\nJOIN lc_company_questions cq ON cq.company_id = c.id\nJOIN lc_questions q ON q.id = cq.question_id\nWHERE c.name_lower = lower('Google') AND cq.time_window = 'all_time'\n  AND (NOT 'false'::boolean OR coalesce(q.is_premium, false) = false)\nORDER BY cq.frequency_score DESC, q.title\nLIMIT 10",
+        "ranAt": "2026-11-23T21:39:01.641Z"
+      }
+    },
+    {
+      "id": "q5.title",
+      "label": "Google #5 by frequency (all time)",
+      "value": "Longest Common Prefix",
+      "source": {
+        "kind": "sql",
+        "query": "SELECT row_number() OVER (ORDER BY cq.frequency_score DESC, q.title) AS rank,\n       q.title, q.slug, q.difficulty,\n       round(cq.frequency_score::numeric, 1) AS frequency,\n       coalesce(q.is_premium, false) AS is_premium,\n       coalesce((SELECT array_agg(t.name ORDER BY t.name)\n                 FROM lc_question_topics qt JOIN lc_topics t ON t.id = qt.topic_id\n                 WHERE qt.question_id = q.id), '{}') AS topics\nFROM lc_companies c\nJOIN lc_company_questions cq ON cq.company_id = c.id\nJOIN lc_questions q ON q.id = cq.question_id\nWHERE c.name_lower = lower('Google') AND cq.time_window = 'all_time'\n  AND (NOT 'false'::boolean OR coalesce(q.is_premium, false) = false)\nORDER BY cq.frequency_score DESC, q.title\nLIMIT 10",
+        "ranAt": "2026-11-23T21:39:01.641Z"
+      }
+    },
+    {
+      "id": "q5.difficulty",
+      "label": "difficulty",
+      "value": "easy",
+      "source": {
+        "kind": "sql",
+        "query": "SELECT row_number() OVER (ORDER BY cq.frequency_score DESC, q.title) AS rank,\n       q.title, q.slug, q.difficulty,\n       round(cq.frequency_score::numeric, 1) AS frequency,\n       coalesce(q.is_premium, false) AS is_premium,\n       coalesce((SELECT array_agg(t.name ORDER BY t.name)\n                 FROM lc_question_topics qt JOIN lc_topics t ON t.id = qt.topic_id\n                 WHERE qt.question_id = q.id), '{}') AS topics\nFROM lc_companies c\nJOIN lc_company_questions cq ON cq.company_id = c.id\nJOIN lc_questions q ON q.id = cq.question_id\nWHERE c.name_lower = lower('Google') AND cq.time_window = 'all_time'\n  AND (NOT 'false'::boolean OR coalesce(q.is_premium, false) = false)\nORDER BY cq.frequency_score DESC, q.title\nLIMIT 10",
+        "ranAt": "2026-11-23T21:39:01.641Z"
+      }
+    },
+    {
+      "id": "q5.frequency",
+      "label": "frequency score %",
+      "value": 73.2,
+      "source": {
+        "kind": "sql",
+        "query": "SELECT row_number() OVER (ORDER BY cq.frequency_score DESC, q.title) AS rank,\n       q.title, q.slug, q.difficulty,\n       round(cq.frequency_score::numeric, 1) AS frequency,\n       coalesce(q.is_premium, false) AS is_premium,\n       coalesce((SELECT array_agg(t.name ORDER BY t.name)\n                 FROM lc_question_topics qt JOIN lc_topics t ON t.id = qt.topic_id\n                 WHERE qt.question_id = q.id), '{}') AS topics\nFROM lc_companies c\nJOIN lc_company_questions cq ON cq.company_id = c.id\nJOIN lc_questions q ON q.id = cq.question_id\nWHERE c.name_lower = lower('Google') AND cq.time_window = 'all_time'\n  AND (NOT 'false'::boolean OR coalesce(q.is_premium, false) = false)\nORDER BY cq.frequency_score DESC, q.title\nLIMIT 10",
+        "ranAt": "2026-11-23T21:39:01.641Z"
+      }
+    },
+    {
+      "id": "q5.topics",
+      "label": "topics",
+      "value": "Array, String, Trie",
+      "source": {
+        "kind": "sql",
+        "query": "SELECT row_number() OVER (ORDER BY cq.frequency_score DESC, q.title) AS rank,\n       q.title, q.slug, q.difficulty,\n       round(cq.frequency_score::numeric, 1) AS frequency,\n       coalesce(q.is_premium, false) AS is_premium,\n       coalesce((SELECT array_agg(t.name ORDER BY t.name)\n                 FROM lc_question_topics qt JOIN lc_topics t ON t.id = qt.topic_id\n                 WHERE qt.question_id = q.id), '{}') AS topics\nFROM lc_companies c\nJOIN lc_company_questions cq ON cq.company_id = c.id\nJOIN lc_questions q ON q.id = cq.question_id\nWHERE c.name_lower = lower('Google') AND cq.time_window = 'all_time'\n  AND (NOT 'false'::boolean OR coalesce(q.is_premium, false) = false)\nORDER BY cq.frequency_score DESC, q.title\nLIMIT 10",
+        "ranAt": "2026-11-23T21:39:01.641Z"
+      }
+    },
+    {
+      "id": "mix.easy.pct",
+      "label": "% of Google questions that are easy",
+      "value": 26.3,
+      "source": {
+        "kind": "sql",
+        "query": "SELECT q.difficulty,\n       count(*) AS questions,\n       round(100.0 * count(*) / sum(count(*)) OVER (), 1) AS pct\nFROM lc_companies c\nJOIN lc_company_questions cq ON cq.company_id = c.id\nJOIN lc_questions q ON q.id = cq.question_id\nWHERE c.name_lower = lower('Google') AND cq.time_window = 'all_time' AND q.difficulty IS NOT NULL\nGROUP BY q.difficulty\nORDER BY array_position(ARRAY['easy','medium','hard'], q.difficulty)",
+        "ranAt": "2026-11-23T21:39:03.559Z"
+      }
+    },
+    {
+      "id": "mix.medium.pct",
+      "label": "% of Google questions that are medium",
+      "value": 52.2,
+      "source": {
+        "kind": "sql",
+        "query": "SELECT q.difficulty,\n       count(*) AS questions,\n       round(100.0 * count(*) / sum(count(*)) OVER (), 1) AS pct\nFROM lc_companies c\nJOIN lc_company_questions cq ON cq.company_id = c.id\nJOIN lc_questions q ON q.id = cq.question_id\nWHERE c.name_lower = lower('Google') AND cq.time_window = 'all_time' AND q.difficulty IS NOT NULL\nGROUP BY q.difficulty\nORDER BY array_position(ARRAY['easy','medium','hard'], q.difficulty)",
+        "ranAt": "2026-11-23T21:39:03.559Z"
+      }
+    },
+    {
+      "id": "mix.hard.pct",
+      "label": "% of Google questions that are hard",
+      "value": 21.5,
+      "source": {
+        "kind": "sql",
+        "query": "SELECT q.difficulty,\n       count(*) AS questions,\n       round(100.0 * count(*) / sum(count(*)) OVER (), 1) AS pct\nFROM lc_companies c\nJOIN lc_company_questions cq ON cq.company_id = c.id\nJOIN lc_questions q ON q.id = cq.question_id\nWHERE c.name_lower = lower('Google') AND cq.time_window = 'all_time' AND q.difficulty IS NOT NULL\nGROUP BY q.difficulty\nORDER BY array_position(ARRAY['easy','medium','hard'], q.difficulty)",
+        "ranAt": "2026-11-23T21:39:03.559Z"
+      }
+    },
+    {
+      "id": "topic1.name",
+      "label": "Google Topic Chart #1",
+      "value": "Array",
+      "source": {
+        "kind": "sql",
+        "query": "WITH raw AS (\n  SELECT t.name AS topic,\n         sum(cq.frequency_score / 100.0 * CASE q.difficulty WHEN 'easy' THEN 1 WHEN 'medium' THEN 2 WHEN 'hard' THEN 3 ELSE 1 END) AS raw_score,\n         count(DISTINCT q.id) AS questions\n  FROM lc_companies c\n  JOIN lc_company_questions cq ON cq.company_id = c.id\n  JOIN lc_questions q ON q.id = cq.question_id\n  JOIN lc_question_topics qt ON qt.question_id = q.id\n  JOIN lc_topics t ON t.id = qt.topic_id\n  WHERE c.name_lower = lower('Google') AND cq.time_window = 'all_time'\n  GROUP BY t.name\n)\nSELECT topic, round((100 * raw_score / max(raw_score) OVER ())::numeric, 0) AS score, questions\nFROM raw\nORDER BY raw_score DESC\nLIMIT 5",
+        "ranAt": "2026-11-23T21:39:04.576Z"
+      }
+    },
+    {
+      "id": "topic1.score",
+      "label": "Topic Chart score",
+      "value": 100,
+      "source": {
+        "kind": "sql",
+        "query": "WITH raw AS (\n  SELECT t.name AS topic,\n         sum(cq.frequency_score / 100.0 * CASE q.difficulty WHEN 'easy' THEN 1 WHEN 'medium' THEN 2 WHEN 'hard' THEN 3 ELSE 1 END) AS raw_score,\n         count(DISTINCT q.id) AS questions\n  FROM lc_companies c\n  JOIN lc_company_questions cq ON cq.company_id = c.id\n  JOIN lc_questions q ON q.id = cq.question_id\n  JOIN lc_question_topics qt ON qt.question_id = q.id\n  JOIN lc_topics t ON t.id = qt.topic_id\n  WHERE c.name_lower = lower('Google') AND cq.time_window = 'all_time'\n  GROUP BY t.name\n)\nSELECT topic, round((100 * raw_score / max(raw_score) OVER ())::numeric, 0) AS score, questions\nFROM raw\nORDER BY raw_score DESC\nLIMIT 5",
+        "ranAt": "2026-11-23T21:39:04.576Z"
+      }
+    },
+    {
+      "id": "topic2.name",
+      "label": "Google Topic Chart #2",
+      "value": "String",
+      "source": {
+        "kind": "sql",
+        "query": "WITH raw AS (\n  SELECT t.name AS topic,\n         sum(cq.frequency_score / 100.0 * CASE q.difficulty WHEN 'easy' THEN 1 WHEN 'medium' THEN 2 WHEN 'hard' THEN 3 ELSE 1 END) AS raw_score,\n         count(DISTINCT q.id) AS questions\n  FROM lc_companies c\n  JOIN lc_company_questions cq ON cq.company_id = c.id\n  JOIN lc_questions q ON q.id = cq.question_id\n  JOIN lc_question_topics qt ON qt.question_id = q.id\n  JOIN lc_topics t ON t.id = qt.topic_id\n  WHERE c.name_lower = lower('Google') AND cq.time_window = 'all_time'\n  GROUP BY t.name\n)\nSELECT topic, round((100 * raw_score / max(raw_score) OVER ())::numeric, 0) AS score, questions\nFROM raw\nORDER BY raw_score DESC\nLIMIT 5",
+        "ranAt": "2026-11-23T21:39:04.576Z"
+      }
+    },
+    {
+      "id": "topic2.score",
+      "label": "Topic Chart score",
+      "value": 38,
+      "source": {
+        "kind": "sql",
+        "query": "WITH raw AS (\n  SELECT t.name AS topic,\n         sum(cq.frequency_score / 100.0 * CASE q.difficulty WHEN 'easy' THEN 1 WHEN 'medium' THEN 2 WHEN 'hard' THEN 3 ELSE 1 END) AS raw_score,\n         count(DISTINCT q.id) AS questions\n  FROM lc_companies c\n  JOIN lc_company_questions cq ON cq.company_id = c.id\n  JOIN lc_questions q ON q.id = cq.question_id\n  JOIN lc_question_topics qt ON qt.question_id = q.id\n  JOIN lc_topics t ON t.id = qt.topic_id\n  WHERE c.name_lower = lower('Google') AND cq.time_window = 'all_time'\n  GROUP BY t.name\n)\nSELECT topic, round((100 * raw_score / max(raw_score) OVER ())::numeric, 0) AS score, questions\nFROM raw\nORDER BY raw_score DESC\nLIMIT 5",
+        "ranAt": "2026-11-23T21:39:04.576Z"
+      }
+    },
+    {
+      "id": "topic3.name",
+      "label": "Google Topic Chart #3",
+      "value": "Dynamic Programming",
+      "source": {
+        "kind": "sql",
+        "query": "WITH raw AS (\n  SELECT t.name AS topic,\n         sum(cq.frequency_score / 100.0 * CASE q.difficulty WHEN 'easy' THEN 1 WHEN 'medium' THEN 2 WHEN 'hard' THEN 3 ELSE 1 END) AS raw_score,\n         count(DISTINCT q.id) AS questions\n  FROM lc_companies c\n  JOIN lc_company_questions cq ON cq.company_id = c.id\n  JOIN lc_questions q ON q.id = cq.question_id\n  JOIN lc_question_topics qt ON qt.question_id = q.id\n  JOIN lc_topics t ON t.id = qt.topic_id\n  WHERE c.name_lower = lower('Google') AND cq.time_window = 'all_time'\n  GROUP BY t.name\n)\nSELECT topic, round((100 * raw_score / max(raw_score) OVER ())::numeric, 0) AS score, questions\nFROM raw\nORDER BY raw_score DESC\nLIMIT 5",
+        "ranAt": "2026-11-23T21:39:04.576Z"
+      }
+    },
+    {
+      "id": "topic3.score",
+      "label": "Topic Chart score",
+      "value": 36,
+      "source": {
+        "kind": "sql",
+        "query": "WITH raw AS (\n  SELECT t.name AS topic,\n         sum(cq.frequency_score / 100.0 * CASE q.difficulty WHEN 'easy' THEN 1 WHEN 'medium' THEN 2 WHEN 'hard' THEN 3 ELSE 1 END) AS raw_score,\n         count(DISTINCT q.id) AS questions\n  FROM lc_companies c\n  JOIN lc_company_questions cq ON cq.company_id = c.id\n  JOIN lc_questions q ON q.id = cq.question_id\n  JOIN lc_question_topics qt ON qt.question_id = q.id\n  JOIN lc_topics t ON t.id = qt.topic_id\n  WHERE c.name_lower = lower('Google') AND cq.time_window = 'all_time'\n  GROUP BY t.name\n)\nSELECT topic, round((100 * raw_score / max(raw_score) OVER ())::numeric, 0) AS score, questions\nFROM raw\nORDER BY raw_score DESC\nLIMIT 5",
+        "ranAt": "2026-11-23T21:39:04.576Z"
+      }
+    },
+    {
+      "id": "site.window.30d",
+      "label": "time window wording",
+      "value": "last 30 days",
+      "source": {
+        "kind": "site.md"
+      }
+    },
+    {
+      "id": "site.trial",
+      "label": "trial line",
+      "value": "Try it free for 3 days",
+      "source": {
+        "kind": "site.md"
+      }
+    },
+    {
+      "id": "capture.header",
+      "label": "header as shown on Vantage",
+      "value": "2344 questions in this window",
+      "source": {
+        "kind": "capture",
+        "file": "captures/google-all-time.png"
+      }
+    }
+  ],
+  "notes": [
+    "Capture matches DB: header 2344, top 9 rows (titles, difficulty, frequency) and Topic Chart scores 100/38/36/36/26 identical."
+  ]
+}

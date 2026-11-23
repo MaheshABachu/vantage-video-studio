@@ -1,0 +1,50 @@
+{
+  "id": "amazon-30-days",
+  "file": "amazon-30-days.png",
+  "capturedAt": "2026-11-23T21:53:46.432Z",
+  "theme": "dark",
+  "viewport": {
+    "w": 1440,
+    "h": 1400
+  },
+  "scale": 2,
+  "image": {
+    "w": 2880,
+    "h": 2800
+  },
+  "focus": [
+    {
+      "selector": ".companies-board__heading",
+      "description": "Amazon header with 30-day question count",
+      "box": {
+        "x": 48,
+        "y": 258,
+        "w": 601,
+        "h": 110
+      },
+      "text": "Amazon\n171 questions in this window"
+    },
+    {
+      "selector": ".companies-board__questions",
+      "description": "All questions list, 30 days, sorted by frequency",
+      "box": {
+        "x": 1422,
+        "y": 596,
+        "w": 1410,
+        "h": 2130
+      },
+      "text": "All questions\nAll time\n6+ months\n6 months\n3 months\n30 days\nDifficulty\nEasy\nMedium\nHard\nAll\nSolved\nUnsolved\nFree + Premium\nFree only\nFrequency\nName\nEasy\nTwo Sum\nArray, Hash Table\n100.0%\nMedium\nMaximum Coins From K Consecutive Bags\nArray, Binary Search, Greedy, Prefix Sum, Sliding Window, Sorting\n88.4%\nMedium\nLongest Substring Without Repeating Characters\nHash Table, Sliding Window, String\n84.9%\nHard\nTrapping Rain Water\nArray, Dynamic Programming, Monotonic Stack, Stack, Two Pointers\n80.7%\nMedium\nGroup Anagrams\nArray, Hash Table, Sorting, String\n78.4%\nMedium\nRotting Oranges\nArray, Breadth-First Search, Matrix\n75.8%\nMedium\nMerge Intervals\nArray, Quicksort, Sorting\n75.8%\nMedium\nContainer With Most Water\nArray, Greedy, Two Pointers\n75.8%\nMedium\nTop K Frequent Elements\nArray, Bucket Sort, Counting, Divide and Conquer, Hash Table, Heap (Priority Queue), Quickselect, Sorting\n72.9%\nMedium\nCourse Schedule\nBreadth-First Search, Depth-First Search, Directed Acyclic Graph, Graph Theory, Topological Sort\n69.6%\nMedium\nKoko Eating Bananas\nArray, Binary Search\n69.6%\nHard\nMedian of Two Sorted Arrays\nArray, Binary Search, Divide and Conquer\n69.6%\nMedium\n3Sum\nArray, Sorting, Two Pointers\n69.6%\nMedium\nLRU Cache\nDesign, Doubly-Linked List, Hash Table, Linked List\n69.6%\nMedium\nMinimum Operations to Make Array Non Decreasing\nArray, Greedy\n69.6%\nEasy\nMajority Element\nArray, Boyer–Moore Majority Vote Algorithm, Counting, Divide and Conquer, Hash Table, Sorting\n69.6%\nMedium\nMaximum Subarray\nArray, Divide and Conquer, Dynamic Programming\n69.6%\nEasy\nBest Time to Buy and Sell Stock\nArray, Dynamic Programming\n69.6%\nMedium\nCopy List with Random Pointer\nHash Table, Linked List\n69.6%\nEasy\nRemove Duplicates from Sorted Array\nArray, Two Pointers\n65.8%\nMedium\nSingle Element in a Sorted Array\nArray, Binary Search\n65.8%\nMedium\nTwo Sum II - Input Array Is Sorted\nArray, Binary Search, Two Pointers\n65.8%\nMedium\nLongest Consecutive Sequence\nArray, Hash Table, Union-Find\n65.8%\nMedium\nLetter Combinations of a Phone Number\nBacktracking, Hash Table, String\n65.8%\nEasy\nLongest Common Prefix\nArray, String, Trie\n65.8%\nMedium\nNumber of Islands\nArray, Breadth-First Search, Depth-First Search, Matrix, Union-Find\n65.8%\nEasy\nValid Parentheses\nBracket Sequences, Stack, String\n61.3%\nEasy\nMaximum Product of Three Numbers\nArray, Math, Sorting\n61.3%\nMedium\nProduct of Array Except Self\nArray, Prefix Sum\n61.3%\nMedium\nSubsets\nArray, Backtracking, Bit Manipulation\n61.3%\nMedium\nLongest Palindromic Substring\nDynamic Programming, Manacher, String, Two Pointers\n61.3%\nMedium\nTask Scheduler\nArray, Counting, Greedy, Hash Table, Heap (Priority Queue), Sorting\n61.3%\nMedium\nAdd Two Numbers\nLinked List, Math, Recursion\n61.3%\nMedium\nFruit Into Baskets\nArray, Hash Table, Sliding Window\n61.3%\nHard\nWord Ladder\nBidirectional Search, Breadth-First Search, Hash Table, String\n55.9%\nEasy\nMerge Sorted Array\nArray, Sorting, Two Pointers\n55.9%\nHard\nSliding Window Maximum\nArray, Heap (Priority Queue), Monotonic Queue, Queue, Range Minimum/Maximum Query, Sliding Window\n55.9%\nMedium\nAsteroid Collision\nArray, Simulation, Stack\n55.9%\nEasy\nPalindrome Number\nMath\n55.9%\nEasy\nFind the Index of the First Occurrence in a String\nBoyer–Moore String-Search Algorithm, Knuth–Morris–Pratt Algorithm, String, String Matching, Two Pointers, Z Algorithm\n55.9%\nEasy\nAdd Binary\nBit Manipulation, Math, Simulation, String\n55.9%\nMedium\nLowest Common Ancestor of a Binary Tree\nBinary Lifting, Binary Tree, Depth-First Search, Lowest Common Ancestor, Tree\n55.9%\nEasy\nRoman to Integer\nHash Table, Math, String\n55.9%\nHard\nMinimum Window Substring\nHash Table, Sliding Window, String\n55.9%\nMedium\nPredict the Winner\nArray, Dynamic Programming, Game Theory, Math, Minimax, Recursion, Zero-Sum Game\n55.9%\nMedium\nReorganize String\nCounting, Greedy, Hash Table, Heap (Priority Queue), Sorting, String\n55.9%\nEasy\nMaximum Average Subarray I\nArray, Sliding Window\n55.9%\nHard\nReverse Nodes in k-Group\nLinked List, Recursion\n55.9%\nMedium\nMonthly Transactions I\nDatab"
+    },
+    {
+      "selector": ".companies-board__card:has(.topic-profile__body)",
+      "description": "Topic Chart, 30 days",
+      "box": {
+        "x": 48,
+        "y": 596,
+        "w": 1342,
+        "h": 1445
+      },
+      "text": "Topic Chart\nArray\nHash Table\nString\nSorting\nDynamic Progr…\nTwo Pointers\nBinary Search\nGreedy\nSliding Window\nMath\nPrefix Sum\nDepth-First S…\nHeap (Priorit…\nStack\nBreadth-First…\nLinked List\nArray\n100\nHash Table\n39\nString\n38\nSorting\n28\nDynamic Programming\n27\nTwo Pointers\n24\nBinary Search\n23\nGreedy\n23\nSliding Window\n21\nMath\n20\nPrefix Sum\n16\nDepth-First Search\n15\nHeap (Priority Queue)\n14\nStack\n13\nBreadth-First Search\n13\nLinked List\n13\nDivide and Conquer\n11\nRecursion\n9\nMonotonic Stack\n8\nCounting\n7\nMatrix\n7\nBinary Tree\n7\nTree\n7\nDesign\n6\nQueue\n5\nBacktracking\n5\nUnion-Find\n5\nGraph Theory\n5\nMonotonic Queue\n4\nBit Manipulation\n4\nSimulation\n3\nRange Minimum/Maximum Query\n3\nDP on Trees\n3\nDirected Acyclic Graph\n3\nTopological Sort\n3\nOrdered Set\n2\nSegment Tree\n2\nMerge Sort\n2\nTreap\n2\nQuicksort\n2\nData Stream\n2\nDoubly-Linked List\n2\nGame Theory\n2\nMinimax\n2\nZero-Sum Game\n2\nBracket Sequences\n2\nDatabase\n2\nMemoization\n2\nBidirectional Search\n2\nFloyd's Cycle Finding Algorithm\n2\nRandomized\n2\nEnumeration\n2\n0-1 Knapsack\n2\nKnapsack Problem\n2\nBucket Sort\n2\nQuickselect\n2\nTrie\n2\nManacher\n1\nCounting Sort\n1\nBinary Indexed Tree\n1\nTournament Sort\n1\nBinary Lifting\n1\nLowest Common Ancestor\n1\nCombinatorics\n1\nBellman–Ford Algorithm\n1\nFloyd–Warshall Algorithm\n1\nShortest Path\n1\nBrute-Force Search\n1\nBubble Sort\n1\nNumber Theory\n1\nPrimality Test\n1\nPrime Number Sieve\n1\nSieve Theory\n1\nBinary Search Tree\n1\nBoyer–Moore Majority Vote Algorithm\n1\nBoyer–Moore String-Search Algorithm\n1\nKnuth–Morris–Pratt Algorithm\n1\nString Matching\n1\nZ Algorithm\n1\nNewton's Method\n1"
+    }
+  ]
+}

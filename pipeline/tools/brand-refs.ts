@@ -7,18 +7,9 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Page } from "playwright";
 import { paths } from "../config";
-import { openSession, type Theme } from "../vantage";
+import { hidePersonal, openSession, type Theme } from "../vantage";
 
-const siteMap = JSON.parse(fs.readFileSync(paths.siteMap, "utf8"));
-const HIDE: { selector: string; mode: "remove" | "blank" }[] = siteMap.personalInfo.alwaysHide;
 const OUT = path.join(paths.content, "brand-refs");
-
-export async function hidePersonal(page: Page) {
-  const css = HIDE.map(({ selector, mode }) =>
-    mode === "remove" ? `${selector} { display: none !important; }` : `${selector} { visibility: hidden !important; }`,
-  ).join("\n");
-  await page.addStyleTag({ content: css });
-}
 
 interface Ref {
   file: string;

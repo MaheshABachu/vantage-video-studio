@@ -109,6 +109,27 @@ async function login(page: Page) {
   }
 }
 
+export type HideRule = { selector: string; mode: "remove" | "blank" };
+
+/** site-map.json personalInfo.alwaysHide: elements that show per-user state. */
+export function personalHideRules(): HideRule[] {
+  const siteMap = JSON.parse(fs.readFileSync(paths.siteMap, "utf8"));
+  return siteMap.personalInfo.alwaysHide;
+}
+
+export function hideCss(rules: HideRule[]): string {
+  return rules
+    .map(({ selector, mode }) =>
+      mode === "remove" ? `${selector} { display: none !important; }` : `${selector} { visibility: hidden !important; }`,
+    )
+    .join("\n");
+}
+
+/** Hides every personal element via CSS injection (call after navigation, before the shot). */
+export async function hidePersonal(page: Page, extra: HideRule[] = []) {
+  await page.addStyleTag({ content: hideCss([...personalHideRules(), ...extra]) });
+}
+
 /** Closes the alerts intake / driver.js tour if they show up anyway. */
 export async function dismissOnboarding(page: Page) {
   for (let i = 0; i < 3; i++) {
