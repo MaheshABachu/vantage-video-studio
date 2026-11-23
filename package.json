@@ -6,10 +6,16 @@
   "license": "UNLICENSED",
   "private": true,
   "dependencies": {
+    "@remotion/bundler": "^4.0.530",
+    "@remotion/captions": "^4.0.530",
     "@remotion/cli": "4.0.530",
     "@remotion/google-fonts": "4.0.530",
+    "@remotion/install-whisper-cpp": "^4.0.530",
+    "@remotion/media": "^4.0.530",
+    "@remotion/renderer": "^4.0.530",
     "@remotion/transitions": "4.0.530",
     "dotenv": "18.0.10",
+    "kokoro-js": "^1.2.1",
     "pg": "8.23.1",
     "react": "19.2.3",
     "react-dom": "19.2.3",
@@ -30,13 +36,17 @@
   },
   "scripts": {
     "dev": "remotion studio",
-    "build": "remotion bundle",
+    "build": "tsx pipeline/build.ts",
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc && tsc -p pipeline",
     "config": "tsx pipeline/config.ts",
     "brief": "tsx pipeline/brief.ts",
     "queries": "tsx pipeline/run-queries.ts",
     "capture": "tsx pipeline/capture.ts",
-    "validate": "tsx pipeline/steps/01-validate.ts"
+    "validate": "tsx pipeline/steps/01-validate.ts",
+    "bundle": "remotion bundle",
+    "studio:brief": "tsx pipeline/studio.ts",
+    "tts": "tsx pipeline/steps/03-tts.ts",
+    "transcribe": "tsx pipeline/steps/04-transcribe.ts"
   }
 }
