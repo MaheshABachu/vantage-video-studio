@@ -1,156 +1,108 @@
-# Vantage video studio
+# Vantage Video Studio
 
-A local studio that turns a one-line idea into a short vertical video (1080×1920 MP4) about
-[Vantage](https://www.vantageprep.dev). The numbers come from Vantage's database (read-only), the screenshots
-come from the live site, and the visuals use Vantage's design system. It runs from Claude Code with no LLM
-API keys. Voice is Kokoro (local), captions are whisper.cpp (local), rendering is Remotion.
+[![CI](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/ci.yml)
+
+**An agent harness that turns a one-line idea into a fact-checked, on-brand short video, then publishes it.**
 
 ```
-/ideas 10                          → backlog of data-grounded ideas to approve
-/video "Top Amazon questions…"     → one idea → validated brief → (Render now?) → final.mp4 + UPLOAD_KIT.md
-/auto 3                            → top 3 approved ideas → 3 finished videos, no questions asked
+/video "Top Meta questions in the last 30 days"
 ```
 
----
+Claude Code plans the video, pulls the numbers from a production database (read-only), screenshots the live
+product, writes and validates a script, then voices, captions and renders a 1080×1920 Short. Every number on screen
+traces back to a recorded SQL query or screenshot; a validator refuses anything it can't trace.
 
-## Setup (once)
+Built for [Vantage](https://www.vantageprep.dev), my interview-prep product. No LLM API keys: Claude Code is the
+only model in the loop. Voice (Kokoro), captions (whisper.cpp) and rendering (Remotion) all run locally.
 
-1. **Install**: `npm i`. Node 22 or newer; this project uses 24.
-2. **`.env`**: copy `.env.example` to `.env` and fill it in:
-   - `VANTAGE_REPO_PATH`: local path to the Vantage app repo. It is only read, never modified.
-   - `TEST_ACCOUNT_EMAIL` / `TEST_ACCOUNT_PASSWORD`: a dedicated test account, not your own.
-   - `SUPABASE_READONLY_DB_URL`: the `video_readonly` role on the session pooler (see step 3).
-   - `TTS_VOICE` (default `af_heart`) and `TTS_SPEED` (default `1.0`).
-   - `SLOT_TIMES` / `SLOT_TIMEZONE`: suggested posting slots for the upload kit.
-3. **Read-only DB role**: run `setup/01-readonly-role.sql` once in the Supabase SQL editor. It allows SELECT on
-   8 non-personal tables only and forces every session read-only. Then check isolation:
-   `npx tsx pipeline/db.ts --check` should print `Isolation OK`.
-4. **Test account access**: run `setup/02-test-account-access.sql` so captures never hit the paywall.
-5. **Voice**: listen to the samples with `npx tsx pipeline/tools/voice-samples.ts`, which writes to
-   `out/voices/*.wav`. Set `TTS_VOICE` to the one you like.
-6. **Whisper**: whisper.cpp 1.5.5 and the `small.en` model download into `.cache/whisper/` on first use (~500 MB).
-7. **Check the config**: `npm run config` prints the resolved settings, with secrets shown only as set or MISSING.
+## Demo
 
-The Supabase MCP in Claude Code is not used by the pipeline. All queries go through `pipeline/db.ts` as `video_readonly`.
+<table>
+  <tr>
+    <td><img src="docs/media/frame-hook.png" width="180" alt="Hook scene"></td>
+    <td><img src="docs/media/frame-list.png" width="180" alt="Top 5 questions"></td>
+    <td><img src="docs/media/frame-stats.png" width="180" alt="Difficulty mix"></td>
+    <td><img src="docs/media/frame-price.png" width="180" alt="Price comparison"></td>
+  </tr>
+</table>
 
----
+▶ **Watch the output:** [Meta's top interview questions right now](https://youtube.com/shorts/KU6jdt-RTCY), made
+end to end by this repo. Its full paper trail (plan, SQL with timestamps, screenshots, facts, script) is in
+[`briefs/2026-12-05-meta-top-30-days/`](briefs/2026-12-05-meta-top-30-days).
 
-## The three workflows
+## How it works
 
-### `/video "<idea>"`
+```mermaid
+flowchart LR
+  idea["/ideas or /video &quot;idea&quot;"] --> plan[plan.json]
+  plan -->|run-queries.ts| q[(queries.json<br/>rows + SQL + ranAt)]
+  plan -->|capture.ts<br/>Playwright| cap[captures/*.png<br/>+ visible text]
+  q --> facts[data.json<br/>facts with provenance]
+  cap --> facts
+  facts --> script[script.json<br/>scenes cite fact ids]
+  script --> val{01-validate}
+  val -- unbacked number / banned claim --> script
+  val -- ok --> build[TTS → captions → render]
+  build --> mp4[final.mp4 + UPLOAD_KIT.md]
+  mp4 -->|npm run publish| yt[YouTube]
+```
 
-Example: `/video "Top Amazon questions in the last 30 days"`
+The agent does the judgment work: the angle, which facts carry the story, the script. Deterministic tools do
+everything that must be exact: SQL, screenshots, timing, rendering, uploading. Each step writes to disk and is
+resumable, so the agent (or I) can stop anywhere, edit a file, and re-run only what changed.
 
-Claude Code runs these steps:
+More detail: **[docs/HARNESS.md](docs/HARNESS.md)**.
 
-1. **brief**: creates `briefs/<date>-<slug>/`
-2. **plan**: writes `plan.json`, the queries to run and the views to capture
-3. **queries**: runs them (`pipeline/run-queries.ts`) and saves `queries.json` with the exact SQL and timestamps
-4. **captures**: runs `pipeline/capture.ts`. It logs in, sets the filters and takes screenshots with personal UI hidden. It refuses to save a shot if anything personal is still visible.
-5. **cross-check**: compares the numbers visible in each capture with the DB results
-6. **data + script**: writes `data.json` (facts with provenance) and `script.json`
-7. **validate**: runs `01-validate`, which rejects any number that isn't backed by a fact, any frequency described as a probability, and any banned wording
-8. **review**: shows you the script, then asks **Render now?**
+## Harness engineering highlights
 
-Attach screenshots to the message and they're used as extra facts.
+- **Hallucination-proof numbers.** Scripts can't contain a raw number: scenes reference fact ids, and every fact
+  carries provenance (the exact SQL and timestamp, a screenshot's recorded text, or a line in the product facts file).
+  The validator extracts every number from narration, on-screen text and captions, including spelled-out ones
+  the voice will say, and rejects anything no fact backs.
+- **Defense in depth on production data.** A SQL allowlist (single `SELECT`, 8 non-personal tables, allowlisted
+  functions), a Postgres role that can only read those tables, `default_transaction_read_only`, and every query
+  inside `BEGIN READ ONLY … ROLLBACK`.
+- **Privacy-checked screenshots.** Captures run on a test account, hide personal UI, then scan the page and
+  refuse to save if anything personal is still visible.
+- **Prompts with contracts.** Workflows are Claude Code slash commands ([`.claude/commands/`](.claude/commands)) with
+  non-negotiable rules, typed artifacts (zod schemas) between steps, and human checkpoints only where the decision is
+  mine ("Render now?", publishing).
+- **Feedback that sticks.** My review notes go into [`content/video-style.md`](content/video-style.md); every future
+  script follows them.
+- **Built by the agent from a spec.** [`docs/PLAN.md`](docs/PLAN.md) is the original 9-phase spec I gave Claude
+  Code; the git history has one commit per phase.
 
-### `/ideas [n]`
-
-Reads the content pillars, the topics already used and the backlog, then pulls live signals with
-`npx tsx pipeline/ideas.ts signals`: trending questions, hiring this week, risers, hardest companies.
-It then proposes `n` ideas, each grounded in a real number. Approve, reject or edit them in chat, or by hand:
+## Quick start
 
 ```powershell
-npx tsx pipeline/ideas.ts list
-npx tsx pipeline/ideas.ts set 3 approved
-npx tsx pipeline/ideas.ts edit 4 --hook="Uber's interviews are the hardest on Vantage."
+npm i
+npm test          # guardrail unit tests (validator, SQL guard, scheduling, caption alignment)
+npm run lint      # eslint + typecheck (Remotion + pipeline)
+npm run dev       # Remotion Studio with the committed fixture
 ```
 
-### `/auto <n>`
+Producing real videos needs access to Vantage's database and a test account (see `.env.example`), so the full
+pipeline is mine to run. Setup and day-to-day usage: **[docs/USAGE.md](docs/USAGE.md)**.
 
-Takes the top `n` approved ideas and runs `/video` for each without stopping. It then renders everything with
-`npm run build -- --all-ready` and sends you a push notification with a summary.
-Use `/auto 3 don't ask` to let it pick ideas itself when fewer than `n` are approved.
+## Stack
 
----
+TypeScript · Claude Code (slash commands as the agent runtime) · Remotion + React · Playwright · Postgres
+(Supabase) · Kokoro TTS · whisper.cpp · zod · Vitest · YouTube Data API
 
-## Build pipeline
-
-```powershell
-npm run build -- <brief-id>            # one brief → briefs/<id>/build/final.mp4 + UPLOAD_KIT.md
-npm run build -- --all-ready           # every brief with status "scripted"
-npm run build -- <brief-id> --force    # redo every step
-npm run build -- <brief-id> --from=03-tts   # redo from a step on (e.g. after changing TTS_VOICE)
-```
-
-| Step | Output (in `briefs/<id>/build/`, gitignored) |
-|---|---|
-| `01-validate` | Status changes to `scripted` |
-| `02-prepare-images` | `images/`: captures used by the script, with any `redact` boxes baked in |
-| `03-tts` | `audio.wav`, `scene-timings.json`. One Kokoro clip per scene, so scene lengths follow the voice |
-| `04-transcribe` | `captions.json` with word timings from whisper.cpp, aligned to the script's exact words. Also `transcript-check.txt` |
-| `05-render` | `final.mp4`: Remotion `ShortVideo`, H.264 + AAC, at most 89s |
-| `06-upload-kit` | `../UPLOAD_KIT.md`: captions per platform, YouTube title and description, hashtags, slot, checklist |
-
-Every step caches its output, so re-running is cheap. Status moves `draft → scripted → rendered`. Set it to
-`posted` yourself in `status.json` once the video is out.
-
-### Re-rendering after editing `script.json`
-
-Edit the narration, captions or scenes, then run `npm run build -- <brief-id>`. Validation runs again. Only scenes
-whose narration changed get new voice clips, then captions are redone and the video re-renders.
-If you change a number, add or fix the matching fact in `data.json` first. Validation won't let an unbacked
-number through.
-
-### Previewing
-
-```powershell
-npm run studio:brief -- <brief-id>   # Remotion Studio with this brief (silent preview before 03-tts)
-npm run dev                          # Studio with the committed fixture (composition "ShortVideo")
-```
-
----
-
-## Keeping site knowledge fresh: `/refresh-site`
-
-Run this after Vantage's UI or schema changes. It re-extracts brand tokens (`content/brand.json` → `theme.ts`),
-re-checks every selector in `content/site-map.json`, and updates `content/data-model.md` / `pipeline/db.ts`
-so the queries keep matching what the site shows.
-
----
-
-## Layout
+## Repository layout
 
 ```
-.claude/commands/   video.md · ideas.md · auto.md · refresh-site.md
-briefs/<id>/        brief.md · plan.json · queries.json · data.json · captures/ · script.json · status.json · UPLOAD_KIT.md
-content/            site.md (facts, tone, ad wording) · brand.json · site-map.json · data-model.md · topics-used.json
-ideas/backlog.json
-pipeline/           config · types · db · vantage (Playwright session) · brief · run-queries · capture · props
-                    ideas · build · studio · audio · providers/tts · steps/01–06 · tools/
-src/compositions/   ShortVideo.tsx · scenes/ · components/ · brand/ (theme.ts generated) · short/ · fixtures/
-setup/              SQL you run yourself (read-only role, test-account access)
+.claude/commands/   the agent workflows: /video, /ideas, /auto, /refresh-site
+pipeline/           tools the agent calls: db guard, queries, captures, build steps 01–06, publish
+src/compositions/   Remotion template: ShortVideo, scenes, brand theme (generated from the product's tokens)
+content/            product facts, brand tokens, site map, data model, video style guide
+briefs/<id>/        one folder per video: plan, queries, captures, facts, script, upload kit
+tests/              guardrail tests
+docs/               harness design, operating manual, original spec
+setup/              SQL for the read-only database role
 ```
 
-## Publishing (YouTube)
+## License
 
-```powershell
-npm run publish -- <brief-id> --youtube --dry-run          # show what would be uploaded
-npm run publish -- <brief-id> --youtube                    # upload as private
-npm run publish -- <brief-id> --youtube --at="2026-12-07 09:00"   # scheduled (SLOT_TIMEZONE)
-```
-
-Uses `.auth/youtube-client.json` (Desktop OAuth client, Google Cloud project `vantageprep`); the first run opens the
-browser once and saves `.auth/youtube-token.json`. Title/description/hashtags come from `script.json` captions; the
-video is marked as synthetic media (AI voice). Results go to `briefs/<id>/published.json`. Until the project passes
-YouTube's API audit, uploads may be forced to private: make them public in Studio.
-
----
-
-## Rules the pipeline enforces
-
-- **Accuracy**: every number, name and claim must come from a recorded query, a capture or `content/site.md`, with provenance.
-- **Frequency wording**: "top by frequency" or "most frequently reported". Never "asked X% of the time". Data sources are never named on screen.
-- **Privacy**: only non-personal tables are queried. Captures use the test account with personal UI hidden and leak-checked.
-- **Read-only**: the Vantage repo and database are never modified.
-- **Disclosure**: the voice is synthetic. The upload-kit checklist covers each platform's AI or synthetic-content label.
+Code: [MIT](LICENSE). The Vantage name, logo, brand tokens, product screenshots and video content are © Vantage and
+not covered by the MIT license. Remotion is used under its own license (free for individuals and small teams).

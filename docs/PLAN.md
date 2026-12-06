@@ -1,3 +1,7 @@
+> **About this file.** This is the original spec I handed to Claude Code before any code existed. The agent built the
+> studio phase by phase from it (see the git history: one commit per phase). It is kept as written, including
+> decisions that later changed (e.g. the ad line). The current behaviour is documented in [HARNESS.md](HARNESS.md).
+
 # Build Plan: Vantage Short-Form Video Studio (Phases 1–9)
 
 > Phase 0 (repo hygiene) is already done. Save this as `PLAN.md` in the root of `videoTrial` and tell Claude Code: "Read PLAN.md and execute it phase by phase, starting with Phase 1."

@@ -1,5 +1,5 @@
 -- Vantage video studio: dedicated read-only Postgres role.
--- Run ONCE in the Supabase SQL editor of project `recruitLens` (sytbbdmrkzfrpqtmioiv).
+-- Run ONCE in the Supabase SQL editor of the Vantage Supabase project.
 -- Replace <STRONG_PASSWORD> first (letters+digits only avoids URL-encoding issues).
 --
 -- What it does:
@@ -48,7 +48,7 @@ create policy video_readonly_select on public.company_domains      for select to
 commit;
 
 -- Then put this in videoTrial/.env (Supabase dashboard → Connect → Session pooler shows the host):
--- SUPABASE_READONLY_DB_URL=postgresql://video_readonly.sytbbdmrkzfrpqtmioiv:<STRONG_PASSWORD>@<pooler-host>:5432/postgres
+-- SUPABASE_READONLY_DB_URL=postgresql://video_readonly.<project-ref>:<STRONG_PASSWORD>@<pooler-host>:5432/postgres
 --
 -- To undo everything later:
 --   drop policy video_readonly_select on public.lc_companies;  (…repeat for the 8 tables…)

@@ -32,3 +32,6 @@ Thumbs.db
 briefs/*/build/
 # Brief media mirrored for Remotion (pipeline/props.ts syncPublic)
 public/briefs/
+
+# Per-brief publish records (video IDs, local state)
+briefs/*/published.json

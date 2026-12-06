@@ -1,7 +1,7 @@
 # Vantage data model (for videos)
 
 Source: recruitLens `supabase/migrations/*`, `src/lib/*`, `CLAUDE.md`; read 2026-11-16.
-Project `recruitLens` (`sytbbdmrkzfrpqtmioiv`). **Read-only.** Query only through `pipeline/db.ts`
+Supabase project `recruitLens` (the Vantage app). **Read-only.** Query only through `pipeline/db.ts`
 (role `video_readonly`, see `setup/01-readonly-role.sql`).
 
 ## Tables you may query (all non-personal)

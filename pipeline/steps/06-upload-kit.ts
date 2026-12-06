@@ -64,7 +64,7 @@ export function uploadKit(briefId: string) {
 
 | | |
 |---|---|
-| **File** | \`${mp4}\` |
+| **File** | \`${path.relative(paths.root, mp4).split(path.sep).join("/")}\` |
 | **Length** | ${renderMeta.durationSec.toFixed(1)}s · 1080×1920 · H.264/AAC |
 | **Suggested slot** | ${slot} (${env.SLOT_TIMEZONE}) |
 | **Brief** | \`briefs/${briefId}\` |
