@@ -20,5 +20,7 @@ jobs:
       - run: npm ci
         env:
           PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+          # kokoro-js pulls onnxruntime-node, whose installer tries a CUDA build on Linux; CI needs no GPU.
+          npm_config_onnxruntime_node_install_cuda: skip
       - run: npm run lint
       - run: npm test
