@@ -129,7 +129,6 @@ ideas/backlog.json
 pipeline/           config · types · db · vantage (Playwright session) · brief · run-queries · capture · props
                     ideas · build · studio · audio · providers/tts · steps/01–06 · tools/
 src/compositions/   ShortVideo.tsx · scenes/ · components/ · brand/ (theme.ts generated) · short/ · fixtures/
-src/experiments/    earlier hand-made videos (untouched)
 setup/              SQL you run yourself (read-only role, test-account access)
 ```
 

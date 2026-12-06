@@ -24,7 +24,7 @@ Output: 9:16 MP4 + upload kit; I post manually via Buffer's free plan. Everythin
 
 ## Ground rules for Claude Code
 
-1. **Do not modify existing logic.** `src/experiments/` stays untouched. **Never modify the Vantage app repo or its database** — read only.
+1. **Do not modify existing logic.** **Never modify the Vantage app repo or its database** — read only.
 2. **Work phase by phase.** Show me how to verify each phase and wait for my OK. Push-notify me when each phase is done.
 3. **Windows-first.** PowerShell on Windows. `path.join`, no bash-only commands.
 4. **TypeScript everywhere**, run with `tsx`.
@@ -85,7 +85,6 @@ videoTrial/
       brand/            ← theme.ts generated from brand.json, fonts, logo
       scenes/           ← Hook, CaptureFocus, StatCallout, RankedList, QuestionCard, AdCard
       components/       ← Captions, DifficultyPill, FrequencyBar, Card, Highlight
-    experiments/        ← untouched
     Root.tsx
   pipeline/
     config.ts  types.ts
@@ -238,4 +237,4 @@ No direct platform API posting · no writes to Vantage's DB or repo · no AI-gen
 
 ## Definition of done
 
-I type `/video "<one sentence>"` and get an accurate, on-brand video built from real Vantage data and real Vantage UI, ending with the ad card; `/ideas` and `/auto <n>` work end to end; `src/experiments/` and the Vantage repo/DB are untouched; each phase committed.
+I type `/video "<one sentence>"` and get an accurate, on-brand video built from real Vantage data and real Vantage UI, ending with the ad card; `/ideas` and `/auto <n>` work end to end; the Vantage repo/DB are untouched; each phase committed.
