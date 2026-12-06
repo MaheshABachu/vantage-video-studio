@@ -30,13 +30,19 @@ Prepping for Meta? These are the top questions by frequency in the last 30 days 
 **Title**
 
 ```
-Meta's Top Coding Interview Questions Right Now (Last 30 Days) #Shorts
+Only 5 of Meta's last 55 interview questions are Hard #Shorts
 ```
 
 **Description**
 
 ```
-Meta's top questions by frequency in the last 30 days, the fastest riser, the difficulty mix and top topics — from Vantage's company question bank. Try Vantage free for 3 days at vantageprep.dev.
+Meta's most frequently reported coding interview questions from the last 30 days: Two Sum at #1, a four-way tie right behind it, and the question rising fastest this month (Maximum Length Substring With Two Occurrences).
+
+Only 5 of Meta's 55 reported questions in the last 30 days are Hard. Most are Medium, with Array, Hash Table and String leading the topics.
+
+LeetCode Premium is $39/month (regular monthly price as of October 2026). Vantage is $7/month.
+
+Find company-tagged questions on Vantage. Try it free for 3 days → https://www.vantageprep.dev
 
 #leetcode #codinginterview #meta #softwareengineer #csstudent #techinterview
 ```

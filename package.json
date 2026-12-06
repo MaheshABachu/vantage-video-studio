@@ -6,6 +6,7 @@
   "license": "UNLICENSED",
   "private": true,
   "dependencies": {
+    "@googleapis/youtube": "^40.1.1",
     "@remotion/bundler": "^4.0.530",
     "@remotion/captions": "^4.0.530",
     "@remotion/cli": "4.0.530",
@@ -15,6 +16,7 @@
     "@remotion/renderer": "^4.0.530",
     "@remotion/transitions": "4.0.530",
     "dotenv": "18.0.10",
+    "google-auth-library": "^11.3.4",
     "kokoro-js": "^1.2.1",
     "pg": "8.23.1",
     "react": "19.2.3",
@@ -47,6 +49,7 @@
     "bundle": "remotion bundle",
     "studio:brief": "tsx pipeline/studio.ts",
     "tts": "tsx pipeline/steps/03-tts.ts",
-    "transcribe": "tsx pipeline/steps/04-transcribe.ts"
+    "transcribe": "tsx pipeline/steps/04-transcribe.ts",
+    "publish": "tsx pipeline/publish.ts"
   }
 }
