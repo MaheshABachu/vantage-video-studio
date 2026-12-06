@@ -1,6 +1,6 @@
 # Vantage Video Studio
 
-[![CI](https://github.com/OWNER/REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/ci.yml)
+[![CI](https://github.com/MaheshABachu/vantage-video-studio/actions/workflows/ci.yml/badge.svg)](https://github.com/MaheshABachu/vantage-video-studio/actions/workflows/ci.yml)
 
 **An agent harness that turns a one-line idea into a fact-checked, on-brand short video, then publishes it.**
 
