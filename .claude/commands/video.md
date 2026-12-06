@@ -64,7 +64,8 @@ and use what they show as extra facts (`source: { kind: "capture", file: "captur
      `labels` (one per fact, e.g. `"are Medium"`, `"questions in the last 30 days"`) — they're validated too. Real UI early — it proves the data is real.
    - Last scene: `adCard` with headline **"Every company's questions. One place."** and subline
      **"Try Vantage free for 3 days — vantageprep.dev"** (or another wording listed in site.md).
-   - Narration never mentions Vantage before the last scene; the last scene says "Find company-tagged questions on Vantage." then the trial line (see `content/video-style.md`).
+   - Follow the structure in `content/video-style.md`: no site walkthrough scene after the hook; a `priceCompare` scene (facts `$39/month`, `$7/month`, `October 2026` from site.md, labels LeetCode Premium / Vantage, note with the as-of date) right before the `adCard`.
+   - Narration never mentions Vantage before the closing price + ad scenes; the last scene says "Find company-tagged questions on Vantage." then the trial line (see `content/video-style.md`).
    - `sceneNarration`: one entry per scene, 75–150 words total, written for the ear: short sentences,
      say "vantageprep dot dev", round only where natural ("about 79 percent" is fine for 78.6), no lists of numbers.
    - `captions`: tiktok + instagram (1–2 lines + CTA), youtubeTitle (≤ 100 chars), youtubeDescription;

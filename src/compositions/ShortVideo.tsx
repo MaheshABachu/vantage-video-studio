@@ -8,6 +8,7 @@ import { Captions } from "./components/Captions";
 import { AdCard } from "./scenes/AdCard";
 import { CaptureFocus } from "./scenes/CaptureFocus";
 import { Hook } from "./scenes/Hook";
+import { PriceCompare } from "./scenes/PriceCompare";
 import { QuestionCard } from "./scenes/QuestionCard";
 import { RankedList } from "./scenes/RankedList";
 import { StatCallout } from "./scenes/StatCallout";
@@ -61,6 +62,8 @@ const SceneSwitch: React.FC<{ scene: SceneView; company: string | null; hue: str
       return <RankedList title={scene.title} questions={scene.questions} hue={hue} />;
     case "questionCard":
       return <QuestionCard question={scene.question} hue={hue} />;
+    case "priceCompare":
+      return <PriceCompare prices={scene.prices} note={scene.note} hue={hue} />;
     case "adCard":
       return <AdCard headline={scene.headline} subline={scene.subline} hue={hue} />;
   }

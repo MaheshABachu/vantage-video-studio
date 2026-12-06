@@ -42,6 +42,7 @@ export type SceneView =
   | { type: "statCallout"; stats: FactView[] }
   | { type: "rankedList"; title: string; questions: QuestionView[] }
   | { type: "questionCard"; question: QuestionView }
+  | { type: "priceCompare"; prices: FactView[]; note: string | null }
   | { type: "adCard"; headline: string; subline: string | null };
 
 export interface TimedScene {

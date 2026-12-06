@@ -8,12 +8,6 @@
       "text": "Only 5 of Meta's last 55 questions are Hard."
     },
     {
-      "type": "captureFocus",
-      "captureId": "meta-30-days",
-      "focusIndex": 1,
-      "caption": "Meta · last 30 days · sorted by frequency"
-    },
-    {
       "type": "rankedList",
       "title": "Meta's top 5, last 30 days",
       "factIds": [
@@ -61,6 +55,18 @@
       "caption": "Array leads the Topic Chart"
     },
     {
+      "type": "priceCompare",
+      "factIds": [
+        "site.price.leetcode",
+        "site.price.vantage"
+      ],
+      "labels": [
+        "LeetCode Premium",
+        "Vantage"
+      ],
+      "note": "LeetCode Premium monthly plan, regular price as of October 2026"
+    },
+    {
       "type": "adCard",
       "headline": "Every company's questions. One place.",
       "subline": "Try Vantage free for 3 days — vantageprep.dev"
@@ -68,12 +74,12 @@
   ],
   "sceneNarration": [
     "Only 5 of Meta's last 55 reported questions are Hard. Here's what they're actually asking.",
-    "Meta's list, filtered to the last 30 days and sorted by frequency.",
     "Two Sum is number one. Right behind it, four questions are tied: Kth Largest Element, Product of Array Except Self, Reverse Integer, and one you've probably never seen.",
     "Maximum Length Substring With Two Occurrences.",
     "Its frequency score jumped to 70.8 this month, up from 17 all time.",
     "About half of Meta's recent questions are Medium, 40 percent are Easy, and just 9 percent are Hard.",
     "By topic, Array leads, with Hash Table and String close behind.",
+    "And LeetCode Premium? 39 dollars a month, as of October 2026. Vantage is 7.",
     "Find company-tagged questions on Vantage. Try it free for 3 days at vantageprep dot dev."
   ],
   "captions": {

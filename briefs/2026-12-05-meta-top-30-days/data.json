@@ -394,6 +394,30 @@
         "kind": "capture",
         "file": "captures/meta-30-days.png"
       }
+    },
+    {
+      "id": "site.price.leetcode",
+      "label": "LeetCode Premium monthly, regular price",
+      "value": "$39/month",
+      "source": {
+        "kind": "site.md"
+      }
+    },
+    {
+      "id": "site.price.vantage",
+      "label": "Vantage monthly plan",
+      "value": "$7/month",
+      "source": {
+        "kind": "site.md"
+      }
+    },
+    {
+      "id": "site.price.asof",
+      "label": "LeetCode price date qualifier",
+      "value": "October 2026",
+      "source": {
+        "kind": "site.md"
+      }
     }
   ],
   "notes": [

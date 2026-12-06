@@ -82,6 +82,12 @@ export function buildProps(briefId: string, opts: { allowMissingAudio?: boolean 
         return { type: "rankedList", title: sc.title, questions: sc.factIds.map((id) => question(facts, id)) };
       case "questionCard":
         return { type: "questionCard", question: question(facts, sc.factIds[0]) };
+      case "priceCompare":
+        return {
+          type: "priceCompare",
+          prices: sc.factIds.map((id, i) => ({ id, label: sc.labels[i], value: facts.get(id)!.value })),
+          note: sc.note ?? null,
+        };
       case "adCard":
         return { type: "adCard", headline: sc.headline, subline: sc.subline ?? null };
     }

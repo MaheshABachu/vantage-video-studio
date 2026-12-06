@@ -104,6 +104,8 @@ export const Scene = z.discriminatedUnion("type", [
   z.object({ type: z.literal("rankedList"), title: z.string(), factIds: z.array(z.string()).min(1).max(7) }),
   /** Single question: title, difficulty, topics, frequency. */
   z.object({ type: z.literal("questionCard"), factIds: z.array(z.string()).min(1) }),
+  /** Price comparison: factIds = [old price (struck through), new price]; labels = who charges it; note = qualifier. */
+  z.object({ type: z.literal("priceCompare"), factIds: z.array(z.string()).length(2), labels: z.array(z.string()).length(2), note: z.string().optional() }),
   /** Always last. */
   z.object({ type: z.literal("adCard"), headline: z.string().min(1), subline: z.string().optional() }),
 ]);

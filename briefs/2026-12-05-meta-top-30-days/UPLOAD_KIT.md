@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | **File** | `C:\Users\mahes\Documents\videoTrial\briefs\2026-12-05-meta-top-30-days\build\final.mp4` |
-| **Length** | 48.2s · 1080×1920 · H.264/AAC |
+| **Length** | 50.3s · 1080×1920 · H.264/AAC |
 | **Suggested slot** | 2026-12-06 09:00 (America/Chicago) |
 | **Brief** | `briefs/2026-12-05-meta-top-30-days` |
 
