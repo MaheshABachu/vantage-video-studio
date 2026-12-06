@@ -1,0 +1,277 @@
+{
+  "results": {
+    "count": {
+      "purpose": "Header: Meta questions in the last 30 days (+ all windows)",
+      "named": "company_question_count",
+      "params": {
+        "company": "Meta",
+        "window": "30days"
+      },
+      "provenance": "SELECT c.name AS company,\n       count(DISTINCT cq.question_id) FILTER (WHERE cq.time_window = '30days') AS questions_in_window,\n       count(DISTINCT cq.question_id) AS questions_all_windows,\n       count(DISTINCT cq.question_id) FILTER (WHERE cq.time_window = '30days') AS asked_last_30_days\nFROM lc_companies c\nJOIN lc_company_questions cq ON cq.company_id = c.id\nWHERE c.name_lower = lower('Meta')\nGROUP BY c.name",
+      "ranAt": "2026-12-06T04:08:47.561Z",
+      "rows": [
+        {
+          "company": "Meta",
+          "questions_in_window": "55",
+          "questions_all_windows": "1399",
+          "asked_last_30_days": "55"
+        }
+      ]
+    },
+    "top30": {
+      "purpose": "Top Meta questions by frequency, last 30 days (matches the list)",
+      "named": "top_questions",
+      "params": {
+        "company": "Meta",
+        "window": "30days",
+        "limit": 10
+      },
+      "provenance": "SELECT row_number() OVER (ORDER BY cq.frequency_score DESC, q.title) AS rank,\n       q.title, q.slug, q.difficulty,\n       round(cq.frequency_score::numeric, 1) AS frequency,\n       coalesce(q.is_premium, false) AS is_premium,\n       coalesce((SELECT array_agg(t.name ORDER BY t.name)\n                 FROM lc_question_topics qt JOIN lc_topics t ON t.id = qt.topic_id\n                 WHERE qt.question_id = q.id), '{}') AS topics\nFROM lc_companies c\nJOIN lc_company_questions cq ON cq.company_id = c.id\nJOIN lc_questions q ON q.id = cq.question_id\nWHERE c.name_lower = lower('Meta') AND cq.time_window = '30days'\n  AND (NOT 'false'::boolean OR coalesce(q.is_premium, false) = false)\nORDER BY cq.frequency_score DESC, q.title\nLIMIT 10",
+      "ranAt": "2026-12-06T04:08:48.640Z",
+      "rows": [
+        {
+          "rank": "1",
+          "title": "Two Sum",
+          "slug": "two-sum",
+          "difficulty": "easy",
+          "frequency": "100.0",
+          "is_premium": false,
+          "topics": [
+            "Array",
+            "Hash Table"
+          ]
+        },
+        {
+          "rank": "2",
+          "title": "Kth Largest Element in an Array",
+          "slug": "kth-largest-element-in-an-array",
+          "difficulty": "medium",
+          "frequency": "70.8",
+          "is_premium": false,
+          "topics": [
+            "Array",
+            "Divide and Conquer",
+            "Heap (Priority Queue)",
+            "Quickselect",
+            "Sorting"
+          ]
+        },
+        {
+          "rank": "3",
+          "title": "Maximum Length Substring With Two Occurrences",
+          "slug": "maximum-length-substring-with-two-occurrences",
+          "difficulty": "easy",
+          "frequency": "70.8",
+          "is_premium": false,
+          "topics": [
+            "Hash Table",
+            "Sliding Window",
+            "String"
+          ]
+        },
+        {
+          "rank": "4",
+          "title": "Product of Array Except Self",
+          "slug": "product-of-array-except-self",
+          "difficulty": "medium",
+          "frequency": "70.8",
+          "is_premium": false,
+          "topics": [
+            "Array",
+            "Prefix Sum"
+          ]
+        },
+        {
+          "rank": "5",
+          "title": "Reverse Integer",
+          "slug": "reverse-integer",
+          "difficulty": "medium",
+          "frequency": "70.8",
+          "is_premium": false,
+          "topics": [
+            "Math"
+          ]
+        },
+        {
+          "rank": "6",
+          "title": "3Sum",
+          "slug": "3sum",
+          "difficulty": "medium",
+          "frequency": "63.8",
+          "is_premium": false,
+          "topics": [
+            "Array",
+            "Sorting",
+            "Two Pointers"
+          ]
+        },
+        {
+          "rank": "7",
+          "title": "Add Two Numbers",
+          "slug": "add-two-numbers",
+          "difficulty": "medium",
+          "frequency": "63.8",
+          "is_premium": false,
+          "topics": [
+            "Linked List",
+            "Math",
+            "Recursion"
+          ]
+        },
+        {
+          "rank": "8",
+          "title": "Fibonacci Number",
+          "slug": "fibonacci-number",
+          "difficulty": "easy",
+          "frequency": "63.8",
+          "is_premium": false,
+          "topics": [
+            "Dynamic Programming",
+            "Math",
+            "Memoization",
+            "Recursion"
+          ]
+        },
+        {
+          "rank": "9",
+          "title": "Longest Palindromic Substring",
+          "slug": "longest-palindromic-substring",
+          "difficulty": "medium",
+          "frequency": "63.8",
+          "is_premium": false,
+          "topics": [
+            "Dynamic Programming",
+            "Manacher",
+            "String",
+            "Two Pointers"
+          ]
+        },
+        {
+          "rank": "10",
+          "title": "Longest Substring Without Repeating Characters",
+          "slug": "longest-substring-without-repeating-characters",
+          "difficulty": "medium",
+          "frequency": "63.8",
+          "is_premium": false,
+          "topics": [
+            "Hash Table",
+            "Sliding Window",
+            "String"
+          ]
+        }
+      ]
+    },
+    "mix30": {
+      "purpose": "Easy/Medium/Hard mix, last 30 days",
+      "named": "difficulty_mix",
+      "params": {
+        "company": "Meta",
+        "window": "30days"
+      },
+      "provenance": "SELECT q.difficulty,\n       count(*) AS questions,\n       round(100.0 * count(*) / sum(count(*)) OVER (), 1) AS pct\nFROM lc_companies c\nJOIN lc_company_questions cq ON cq.company_id = c.id\nJOIN lc_questions q ON q.id = cq.question_id\nWHERE c.name_lower = lower('Meta') AND cq.time_window = '30days' AND q.difficulty IS NOT NULL\nGROUP BY q.difficulty\nORDER BY array_position(ARRAY['easy','medium','hard'], q.difficulty)",
+      "ranAt": "2026-12-06T04:08:49.620Z",
+      "rows": [
+        {
+          "difficulty": "easy",
+          "questions": "22",
+          "pct": "40.0"
+        },
+        {
+          "difficulty": "medium",
+          "questions": "28",
+          "pct": "50.9"
+        },
+        {
+          "difficulty": "hard",
+          "questions": "5",
+          "pct": "9.1"
+        }
+      ]
+    },
+    "topics30": {
+      "purpose": "Topic Chart scores, last 30 days",
+      "named": "top_topics",
+      "params": {
+        "company": "Meta",
+        "window": "30days",
+        "limit": 5
+      },
+      "provenance": "WITH raw AS (\n  SELECT t.name AS topic,\n         sum(cq.frequency_score / 100.0 * CASE q.difficulty WHEN 'easy' THEN 1 WHEN 'medium' THEN 2 WHEN 'hard' THEN 3 ELSE 1 END) AS raw_score,\n         count(DISTINCT q.id) AS questions\n  FROM lc_companies c\n  JOIN lc_company_questions cq ON cq.company_id = c.id\n  JOIN lc_questions q ON q.id = cq.question_id\n  JOIN lc_question_topics qt ON qt.question_id = q.id\n  JOIN lc_topics t ON t.id = qt.topic_id\n  WHERE c.name_lower = lower('Meta') AND cq.time_window = '30days'\n  GROUP BY t.name\n)\nSELECT topic, round((100 * raw_score / max(raw_score) OVER ())::numeric, 0) AS score, questions\nFROM raw\nORDER BY raw_score DESC\nLIMIT 5",
+      "ranAt": "2026-12-06T04:08:50.547Z",
+      "rows": [
+        {
+          "topic": "Array",
+          "score": "100",
+          "questions": "27"
+        },
+        {
+          "topic": "Hash Table",
+          "score": "59",
+          "questions": "16"
+        },
+        {
+          "topic": "String",
+          "score": "55",
+          "questions": "15"
+        },
+        {
+          "topic": "Math",
+          "score": "44",
+          "questions": "12"
+        },
+        {
+          "topic": "Two Pointers",
+          "score": "42",
+          "questions": "13"
+        }
+      ]
+    },
+    "movers": {
+      "purpose": "Questions rising in the last 30 days vs all time",
+      "named": "frequency_movers",
+      "params": {
+        "company": "Meta",
+        "limit": 5
+      },
+      "provenance": "SELECT q.title, q.difficulty,\n       round(r.frequency_score::numeric, 1) AS freq_30d,\n       round(coalesce(a.frequency_score, 0)::numeric, 1) AS freq_all_time,\n       round((r.frequency_score - coalesce(a.frequency_score, 0))::numeric, 1) AS delta\nFROM lc_companies c\nJOIN lc_company_questions r ON r.company_id = c.id AND r.time_window = '30days'\nJOIN lc_questions q ON q.id = r.question_id\nLEFT JOIN lc_company_questions a ON a.company_id = c.id AND a.question_id = r.question_id AND a.time_window = 'all_time'\nWHERE c.name_lower = lower('Meta')\nORDER BY delta DESC, q.title\nLIMIT 5",
+      "ranAt": "2026-12-06T04:08:51.566Z",
+      "rows": [
+        {
+          "title": "Maximum Length Substring With Two Occurrences",
+          "difficulty": "easy",
+          "freq_30d": "70.8",
+          "freq_all_time": "17.0",
+          "delta": "53.8"
+        },
+        {
+          "title": "Smallest Divisible Digit Product II",
+          "difficulty": "hard",
+          "freq_30d": "53.8",
+          "freq_all_time": "5.0",
+          "delta": "48.8"
+        },
+        {
+          "title": "Smallest Palindromic Rearrangement II",
+          "difficulty": "hard",
+          "freq_30d": "53.8",
+          "freq_all_time": "5.0",
+          "delta": "48.8"
+        },
+        {
+          "title": "Predict the Winner",
+          "difficulty": "medium",
+          "freq_30d": "53.8",
+          "freq_all_time": "11.4",
+          "delta": "42.4"
+        },
+        {
+          "title": "Stone Game",
+          "difficulty": "medium",
+          "freq_30d": "63.8",
+          "freq_all_time": "21.5",
+          "delta": "42.3"
+        }
+      ]
+    }
+  }
+}

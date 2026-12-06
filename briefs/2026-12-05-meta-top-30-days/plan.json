@@ -1,0 +1,31 @@
+{
+  "queries": [
+    { "id": "count", "purpose": "Header: Meta questions in the last 30 days (+ all windows)", "named": "company_question_count", "params": { "company": "Meta", "window": "30days" } },
+    { "id": "top30", "purpose": "Top Meta questions by frequency, last 30 days (matches the list)", "named": "top_questions", "params": { "company": "Meta", "window": "30days", "limit": 10 } },
+    { "id": "mix30", "purpose": "Easy/Medium/Hard mix, last 30 days", "named": "difficulty_mix", "params": { "company": "Meta", "window": "30days" } },
+    { "id": "topics30", "purpose": "Topic Chart scores, last 30 days", "named": "top_topics", "params": { "company": "Meta", "window": "30days", "limit": 5 } },
+    { "id": "movers", "purpose": "Questions rising in the last 30 days vs all time", "named": "frequency_movers", "params": { "company": "Meta", "limit": 5 } }
+  ],
+  "captures": [
+    {
+      "id": "meta-30-days",
+      "route": "/",
+      "theme": "dark",
+      "viewport": { "w": 1440, "h": 1400 },
+      "output": "screenshot",
+      "steps": [
+        { "action": "waitFor", "selector": "[data-tour=\"featured\"]", "state": "visible" },
+        { "action": "click", "selector": ".featured-companies__tile:has-text(\"Meta\")" },
+        { "action": "waitFor", "selector": ".companies-board__questions .company-questions__row", "state": "visible" },
+        { "action": "select", "selector": "[aria-label=\"Filter by time window\"]", "value": "30days" },
+        { "action": "select", "selector": "[aria-label=\"Sort questions\"]", "value": "frequency" },
+        { "action": "wait", "ms": 1000 }
+      ],
+      "focus": [
+        { "selector": ".companies-board__heading", "description": "Meta header with 30-day question count" },
+        { "selector": ".companies-board__questions", "description": "All questions list, 30 days, sorted by frequency" },
+        { "selector": ".companies-board__card:has(.topic-profile__body)", "description": "Topic Chart, 30 days" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "title": "Meta's top interview questions right now",
+  "theme": "dark",
+  "company": "Meta",
+  "scenes": [
+    {
+      "type": "hook",
+      "text": "Only 5 of Meta's last 55 questions are Hard."
+    },
+    {
+      "type": "captureFocus",
+      "captureId": "meta-30-days",
+      "focusIndex": 1,
+      "caption": "Meta · last 30 days · sorted by frequency"
+    },
+    {
+      "type": "rankedList",
+      "title": "Meta's top 5, last 30 days",
+      "factIds": ["q1.title", "q2.title", "q3.title", "q4.title", "q5.title"]
+    },
+    {
+      "type": "questionCard",
+      "factIds": ["q3.title"]
+    },
+    {
+      "type": "statCallout",
+      "factIds": ["mover1.freq_30d", "mover1.freq_all_time"],
+      "labels": ["frequency score, last 30 days", "frequency score, all time"]
+    },
+    {
+      "type": "statCallout",
+      "factIds": ["mix.medium.pct", "mix.easy.pct", "mix.hard.pct"],
+      "labels": ["are Medium", "are Easy", "are Hard"]
+    },
+    {
+      "type": "captureFocus",
+      "captureId": "meta-30-days",
+      "focusIndex": 2,
+      "caption": "Array leads the Topic Chart"
+    },
+    {
+      "type": "adCard",
+      "headline": "Every company's questions. One place.",
+      "subline": "Try Vantage free for 3 days — vantageprep.dev"
+    }
+  ],
+  "sceneNarration": [
+    "Only 5 of Meta's last 55 reported questions are Hard. Here's what they're actually asking.",
+    "This is Meta on Vantage, filtered to the last 30 days and sorted by frequency.",
+    "Two Sum is number one. Right behind it, four questions are tied: Kth Largest Element, Product of Array Except Self, Reverse Integer, and one you've probably never seen.",
+    "Maximum Length Substring With Two Occurrences.",
+    "Its frequency score jumped to 70.8 this month, up from 17 all time.",
+    "About half of Meta's recent questions are Medium, 40 percent are Easy, and just 9 percent are Hard.",
+    "By topic, Array leads, with Hash Table and String close behind.",
+    "Every company's questions, in one place. Try Vantage free for 3 days at vantageprep dot dev."
+  ],
+  "captions": {
+    "tiktok": "Meta's most frequently reported questions in the last 30 days, plus the riser nobody's prepping for. Try Vantage free for 3 days — vantageprep.dev",
+    "instagram": "Prepping for Meta? These are the top questions by frequency in the last 30 days 📈 Save this. Try Vantage free for 3 days — vantageprep.dev",
+    "youtubeTitle": "Meta's Top Coding Interview Questions Right Now (Last 30 Days)",
+    "youtubeDescription": "Meta's top questions by frequency in the last 30 days, the fastest riser, the difficulty mix and top topics — from Vantage's company question bank. Try Vantage free for 3 days at vantageprep.dev."
+  },
+  "hashtags": ["#leetcode", "#codinginterview", "#meta", "#softwareengineer", "#csstudent", "#techinterview"]
+}

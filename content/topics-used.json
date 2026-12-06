@@ -1,3 +1,11 @@
 {
-  "topics": []
+  "topics": [
+    {
+      "briefId": "2026-12-05-meta-top-30-days",
+      "idea": "Top Meta questions in the last 30 days",
+      "pillar": "Company question intel",
+      "company": "Meta",
+      "date": "2026-12-05"
+    }
+  ]
 }
