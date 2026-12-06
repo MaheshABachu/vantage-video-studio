@@ -2,6 +2,7 @@
  * Publish a rendered brief.
  *
  *   npm run publish -- <brief-id> --youtube [--privacy=private|unlisted|public] [--at="YYYY-MM-DD HH:MM"] [--dry-run]
+ *   npm run publish -- <brief-id> --instagram [--cover=<ms>] [--dry-run]     (see publish-instagram.ts)
  *
  * YouTube: uploads build/final.mp4 with the title/description/hashtags from script.json captions,
  * marks the synthetic voice (containsSyntheticMedia), and records the result in briefs/<id>/published.json.
@@ -20,6 +21,7 @@ import path from "node:path";
 import { youtube } from "@googleapis/youtube";
 import { OAuth2Client, type Credentials } from "google-auth-library";
 import { assertBrief, briefPaths, markStep, parseArgs, readJson, writeJson } from "./brief";
+import { instagramAccount, instagramAuth, publishReel } from "./publish-instagram";
 import { env, paths } from "./config";
 import { VideoScript } from "./types";
 
@@ -121,6 +123,7 @@ export function zonedToUtc(local: string, tz: string): string {
 
 interface Published {
   youtube?: { videoId: string; url: string; privacy: string; publishAt: string | null; uploadedAt: string; title: string };
+  instagram?: { mediaId: string; url: string; uploadedAt: string };
 }
 
 async function publishYouTube(briefId: string, flags: Record<string, string>) {
@@ -196,11 +199,48 @@ async function publishYouTube(briefId: string, flags: Record<string, string>) {
   if (actual !== privacy) console.log(`  note: YouTube set it to ${actual} (unaudited API project) — make it public in Studio.`);
 }
 
+/** Instagram caption: the script's caption, "link in bio" instead of a dead URL, then hashtags. */
+function instagramCaption(script: VideoScript): string {
+  const text = script.captions.instagram.replace(/\s*[—-]\s*vantageprep\.dev\.?$/i, ", link in bio.").replace(/https?:\/\/\S+/g, "link in bio");
+  return `${text}\n\n${script.hashtags.join(" ")}`;
+}
+
+async function publishInstagram(briefId: string, flags: Record<string, string>) {
+  const p = briefPaths(briefId);
+  const script = readJson(p.script, VideoScript);
+  const mp4 = path.join(p.build, "final.mp4");
+  if (!fs.existsSync(mp4)) throw new Error("build/final.mp4 missing — run `npm run build -- " + briefId + "` first");
+  const publishedFile = path.join(path.dirname(p.script), "published.json");
+  const published: Published = fs.existsSync(publishedFile) ? JSON.parse(fs.readFileSync(publishedFile, "utf8")) : {};
+  if (published.instagram && flags.force !== "true") throw new Error(`already posted to Instagram: ${published.instagram.url} (pass --force to post again)`);
+
+  const auth = instagramAuth();
+  const account = await instagramAccount(auth);
+  const caption = instagramCaption(script);
+  const coverMs = flags.cover ? Number(flags.cover) : 2500; // hook frame
+  console.log(`Instagram Reel — ${briefId}`);
+  console.log(`  account:   @${account.username} (${account.media_count} posts)`);
+  console.log(`  file:      ${mp4} (${(fs.statSync(mp4).size / 1e6).toFixed(1)} MB)`);
+  console.log(`  cover:     frame at ${(coverMs / 1000).toFixed(1)}s`);
+  console.log("--- caption ---\n" + caption + "\n---------------");
+  if (flags["dry-run"] === "true") {
+    console.log("(dry run: nothing posted)");
+    return;
+  }
+  const res = await publishReel(auth, { file: mp4, caption, coverMs, onProgress: (m) => console.log("  " + m) });
+  published.instagram = { mediaId: res.mediaId, url: res.permalink, uploadedAt: new Date().toISOString() };
+  writeJson(publishedFile, published);
+  markStep(briefId, "publish-instagram", "posted");
+  console.log(`\n✓ posted: ${res.permalink}`);
+  console.log("  Reminder: the API can't set Instagram's AI label. Open the Reel → ⋯ → Edit → Advanced settings → AI label.");
+}
+
 async function main() {
   const { flags, rest } = parseArgs(process.argv.slice(2));
   const briefId = assertBrief(rest[0]);
-  if (flags.youtube !== "true") throw new Error("pick a platform: --youtube");
-  await publishYouTube(briefId, flags);
+  if (flags.youtube !== "true" && flags.instagram !== "true") throw new Error("pick a platform: --youtube and/or --instagram");
+  if (flags.youtube === "true") await publishYouTube(briefId, flags);
+  if (flags.instagram === "true") await publishInstagram(briefId, flags);
 }
 
 if (require.main === module) {

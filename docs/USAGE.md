@@ -121,7 +121,7 @@ src/compositions/   ShortVideo.tsx · scenes/ · components/ · brand/ (theme.ts
 setup/              SQL you run yourself (read-only role, test-account access)
 ```
 
-## Publishing (YouTube)
+## Publishing (YouTube, Instagram)
 
 ```powershell
 npm run publish -- <brief-id> --youtube --dry-run          # show what would be uploaded
@@ -133,6 +133,15 @@ Uses `.auth/youtube-client.json` (Desktop OAuth client, your Google Cloud projec
 browser once and saves `.auth/youtube-token.json`. Title/description/hashtags come from `script.json` captions; the
 video is marked as synthetic media (AI voice). Results go to `briefs/<id>/published.json`. Until the project passes
 YouTube's API audit, uploads may be forced to private: make them public in Studio.
+
+```powershell
+npm run publish -- <brief-id> --instagram --dry-run   # show account, cover frame and caption
+npm run publish -- <brief-id> --instagram             # post as a Reel (also shared to the feed)
+```
+
+Uses `.auth/instagram-token.txt` (line 1: token from the Meta app's "API setup with Unified login", line 2: the
+Instagram account id). The MP4 is uploaded straight from disk (resumable upload, no public URL). The caption swaps the
+URL for "link in bio". The API can't set Instagram's AI label: add it on the Reel after posting.
 
 ---
 
