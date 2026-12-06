@@ -1,6 +1,6 @@
 {
-  "status": "rendered",
-  "updatedAt": "2026-12-06T22:30:36.937Z",
+  "status": "posted",
+  "updatedAt": "2026-12-06T23:55:44.934Z",
   "steps": {
     "queries": {
       "doneAt": "2026-12-06T04:08:52.798Z"
@@ -28,6 +28,9 @@
     },
     "publish-youtube": {
       "doneAt": "2026-12-06T22:23:30.539Z"
+    },
+    "publish-instagram": {
+      "doneAt": "2026-12-06T23:55:44.934Z"
     }
   }
 }

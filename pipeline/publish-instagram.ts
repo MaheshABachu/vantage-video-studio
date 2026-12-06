@@ -66,7 +66,7 @@ export async function publishReel(
   // 2. Upload bytes from disk
   const up = await fetch(container.uri ?? `${RUPLOAD}/${container.id}`, {
     method: "POST",
-    headers: { Authorization: `OAuth ${auth.token}`, offset: "0", file_size: String(size), "Content-Type": "application/octet-stream" },
+    headers: { Authorization: `Bearer ${auth.token}`, offset: "0", file_size: String(size) }, // rupload rejects "OAuth" here
     body: fs.readFileSync(opts.file),
   });
   const upJson = (await up.json().catch(() => ({}))) as { success?: boolean; debug_info?: { message?: string } };
