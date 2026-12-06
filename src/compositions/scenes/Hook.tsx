@@ -13,11 +13,11 @@ export const Hook: React.FC<{ text: string; company: string | null; hue: string 
   const chip = enter(frame, fps);
 
   return (
-    <AbsoluteFill style={{ justifyContent: "center", padding: `0 ${SAFE.x}px`, top: SAFE.contentTop, height: SAFE.contentH, bottom: "auto" }}>
+    <AbsoluteFill style={{ justifyContent: "center", alignItems: "center", textAlign: "center", padding: `0 ${SAFE.x}px`, top: SAFE.contentTop, height: SAFE.contentH, bottom: "auto" }}>
       {company ? (
         <div
           style={{
-            alignSelf: "flex-start",
+            alignSelf: "center",
             display: "flex",
             alignItems: "center",
             gap: 18,
@@ -46,7 +46,7 @@ export const Hook: React.FC<{ text: string; company: string | null; hue: string 
               key={i}
               style={{
                 display: "inline-block",
-                marginRight: "0.24em",
+                margin: "0 0.12em",
                 opacity: t,
                 transform: `translateY(${interpolate(t, [0, 1], [40, 0])}px)`,
                 color: /\d/.test(w) ? hue : undefined,

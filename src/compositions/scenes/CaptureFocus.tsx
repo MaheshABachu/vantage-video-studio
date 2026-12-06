@@ -59,10 +59,12 @@ export const CaptureFocus: React.FC<{ capture: CaptureView; focusIndex: number |
         <div
           style={{
             position: "absolute",
-            left: SAFE.x,
+            left: 0,
+            right: 0,
             top: SAFE.contentTop,
             display: "flex",
             alignItems: "center",
+            justifyContent: "center",
             gap: 14,
             fontFamily: fonts.ui,
             fontWeight: 700,

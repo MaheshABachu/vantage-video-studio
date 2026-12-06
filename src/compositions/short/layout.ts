@@ -2,7 +2,7 @@ import { interpolate, spring } from "remotion";
 import type { FactView } from "./props";
 
 /**
- * 1080×1920 safe zones. Captions stay out of the bottom ~20% and the right ~15% (platform UI).
+ * 1080×1920 safe zones. Everything is horizontally centered; captions stay out of the bottom ~20% (platform UI).
  */
 export const SAFE = {
   x: 60,
@@ -10,7 +10,7 @@ export const SAFE = {
   contentW: 960,
   contentH: 1000,
   captionTop: 1300,
-  captionMaxW: 840, // 60 → 900, clear of the right rail (x > 918)
+  captionMaxW: 900, // centered: 90 → 990
   captionBottom: 1500, // above the bottom 20% (y > 1536)
 };
 

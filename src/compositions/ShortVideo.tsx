@@ -11,7 +11,7 @@ import { Hook } from "./scenes/Hook";
 import { QuestionCard } from "./scenes/QuestionCard";
 import { RankedList } from "./scenes/RankedList";
 import { StatCallout } from "./scenes/StatCallout";
-import { exitFade, SAFE } from "./short/layout";
+import { exitFade } from "./short/layout";
 import { FPS, MAX_SEC, type SceneView, type ShortVideoProps } from "./short/props";
 
 /** 9:16 short built entirely from props (see short/props.ts). All styling comes from theme.ts. */
@@ -95,7 +95,7 @@ const TopBar: React.FC<{ hidden: [number, number][] }> = ({ hidden }) => {
   const frame = useCurrentFrame();
   if (hidden.some(([a, b]) => frame >= a && frame < b)) return null;
   return (
-    <div style={{ position: "absolute", left: SAFE.x, top: 84 }}>
+    <div style={{ position: "absolute", left: 0, right: 0, top: 84, display: "flex", justifyContent: "center" }}>
       <Logo size={20} />
     </div>
   );

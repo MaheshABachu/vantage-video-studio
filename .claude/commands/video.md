@@ -14,7 +14,7 @@ and use what they show as extra facts (`source: { kind: "capture", file: "captur
   `data.json` from a recorded query (`queries.json`), a capture, or `content/site.md`. Never invent or
   compute numbers in your head — if you need a derived number (sum, share, difference), add a query that returns it.
 - **Frequency wording:** "top by frequency", "most frequently reported". Never "asked X% of the time" or
-  "Google asks this 78% of the time". Don't name data sources. Follow tone + ad wording in `content/site.md`.
+  "Google asks this 78% of the time". Don't name data sources. Follow tone + ad wording in `content/site.md` and the user's style rules in `content/video-style.md` (read it before writing the script).
 - **Read only:** query only through `pipeline/db.ts` (no Supabase MCP); never touch the Vantage repo.
 - **Privacy:** captures run on the test account; `capture.ts` hides personal UI and refuses to save if any is visible.
   Never plan a capture of the account menu, job alerts, or solved/progress state.
@@ -64,6 +64,7 @@ and use what they show as extra facts (`source: { kind: "capture", file: "captur
      `labels` (one per fact, e.g. `"are Medium"`, `"questions in the last 30 days"`) — they're validated too. Real UI early — it proves the data is real.
    - Last scene: `adCard` with headline **"Every company's questions. One place."** and subline
      **"Try Vantage free for 3 days — vantageprep.dev"** (or another wording listed in site.md).
+   - Narration never mentions Vantage before the last scene; the last scene says "Find company-tagged questions on Vantage." then the trial line (see `content/video-style.md`).
    - `sceneNarration`: one entry per scene, 75–150 words total, written for the ear: short sentences,
      say "vantageprep dot dev", round only where natural ("about 79 percent" is fine for 78.6), no lists of numbers.
    - `captions`: tiktok + instagram (1–2 lines + CTA), youtubeTitle (≤ 100 chars), youtubeDescription;

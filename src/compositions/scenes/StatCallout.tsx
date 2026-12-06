@@ -12,7 +12,7 @@ export const StatCallout: React.FC<{ stats: FactView[]; hue: string }> = ({ stat
   const size = stats.length === 1 ? 210 : stats.length === 2 ? 168 : 132;
 
   return (
-    <AbsoluteFill style={{ top: SAFE.contentTop, height: SAFE.contentH, bottom: "auto", padding: `0 ${SAFE.x}px`, justifyContent: "center", gap: stats.length === 1 ? 0 : 70 }}>
+    <AbsoluteFill style={{ top: SAFE.contentTop, height: SAFE.contentH, bottom: "auto", padding: `0 ${SAFE.x}px`, justifyContent: "center", alignItems: "center", textAlign: "center", gap: stats.length === 1 ? 0 : 70 }}>
       {stats.map((f, i) => {
         const t = enter(frame, fps, i * 10, 20);
         const count = interpolate(frame, [i * 10, i * 10 + 30], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: (x) => 1 - Math.pow(1 - x, 3) });

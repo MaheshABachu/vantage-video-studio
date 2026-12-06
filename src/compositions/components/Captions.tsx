@@ -43,7 +43,7 @@ export const Captions: React.FC<{ captions: CaptionWord[]; hue: string }> = ({ c
     <div
       style={{
         position: "absolute",
-        left: SAFE.x,
+        left: (1080 - SAFE.captionMaxW) / 2,
         top: SAFE.captionTop,
         width: SAFE.captionMaxW,
         maxHeight: SAFE.captionBottom - SAFE.captionTop,

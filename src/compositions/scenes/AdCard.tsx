@@ -17,7 +17,7 @@ export const AdCard: React.FC<{ headline: string; subline: string | null; hue: s
   const parts = subline ? subline.split(/(vantageprep\.dev)/i) : [];
 
   return (
-    <AbsoluteFill style={{ top: SAFE.contentTop, height: SAFE.contentH, bottom: "auto", padding: `0 ${SAFE.x}px`, justifyContent: "center", gap: 56 }}>
+    <AbsoluteFill style={{ top: SAFE.contentTop, height: SAFE.contentH, bottom: "auto", padding: `0 ${SAFE.x}px`, justifyContent: "center", alignItems: "center", textAlign: "center", gap: 56 }}>
       <div style={{ opacity: logo, transform: rise(logo) }}>
         <Logo size={34} />
       </div>

@@ -74,4 +74,5 @@ Re-check with `/refresh-site` when the site changes.
 - **Subline:** "Try Vantage free for 3 days — vantageprep.dev"
 - **Optional third line:** "20% of revenue supports Rooted Immigrant Collective."
 - Do not use "Only on Vantage" (not literally true: the same question data exists on LeetCode Premium and in a public dataset).
+- **Spoken closing line (narration, last scene only):** "Find company-tagged questions on Vantage."
 - Alternate headlines: "Prep smarter on Vantage" · "Company questions + every internship, one place."

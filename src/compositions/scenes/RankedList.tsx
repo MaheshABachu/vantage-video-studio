@@ -28,7 +28,7 @@ export const RankedList: React.FC<{ title: string; questions: QuestionView[]; hu
           transform: `translateY(${interpolate(card, [0, 1], [40, 0])}px)`,
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 16, fontFamily: fonts.ui, fontWeight: 800, fontSize: 52, letterSpacing: "-0.02em", color: p.text, marginBottom: 22 }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 16, fontFamily: fonts.ui, fontWeight: 800, fontSize: 52, letterSpacing: "-0.02em", color: p.text, marginBottom: 22 }}>
           <span style={{ width: 16, height: 16, borderRadius: 999, background: hue, flexShrink: 0 }} />
           {title}
         </div>

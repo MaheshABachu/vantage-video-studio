@@ -28,18 +28,20 @@ export const QuestionCard: React.FC<{ question: QuestionView; hue: string }> = (
           transform: `scale(${interpolate(t, [0, 1], [0.92, 1])})`,
           display: "flex",
           flexDirection: "column",
+          alignItems: "center",
+          textAlign: "center",
           gap: 34,
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 24 }}>
           {q.rank !== null ? (
             <span style={{ fontFamily: fonts.mono, fontWeight: 600, fontSize: 64, color: hue, letterSpacing: "-0.03em" }}>#{q.rank}</span>
           ) : null}
-          {q.difficulty ? <DifficultyPill difficulty={q.difficulty} style={{ transform: "scale(1.35)", transformOrigin: "left center" }} /> : null}
+          {q.difficulty ? <DifficultyPill difficulty={q.difficulty} style={{ transform: "scale(1.35)", transformOrigin: "center" }} /> : null}
         </div>
         <div style={{ fontFamily: fonts.ui, fontWeight: 800, fontSize: q.title.length > 34 ? 70 : 84, lineHeight: 1.05, letterSpacing: "-0.03em", color: p.text }}>{q.title}</div>
         {q.topics.length ? (
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 14 }}>
+          <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: 14 }}>
             {q.topics.slice(0, 6).map((topic) => (
               <Tag key={topic} style={{ fontSize: 32, padding: "8px 20px" }}>
                 {topic}
@@ -48,7 +50,7 @@ export const QuestionCard: React.FC<{ question: QuestionView; hue: string }> = (
           </div>
         ) : null}
         {q.frequency !== null ? (
-          <div style={{ display: "flex", alignItems: "center", gap: 28 }}>
+          <div style={{ display: "flex", alignItems: "center", alignSelf: "stretch", gap: 28 }}>
             <div style={{ flex: 1, height: 16, borderRadius: 999, background: p.surface2, overflow: "hidden" }}>
               <div style={{ height: "100%", width: `${q.frequency * fill}%`, borderRadius: 999, background: hue }} />
             </div>
