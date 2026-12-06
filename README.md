@@ -132,6 +132,21 @@ src/compositions/   ShortVideo.tsx · scenes/ · components/ · brand/ (theme.ts
 setup/              SQL you run yourself (read-only role, test-account access)
 ```
 
+## Publishing (YouTube)
+
+```powershell
+npm run publish -- <brief-id> --youtube --dry-run          # show what would be uploaded
+npm run publish -- <brief-id> --youtube                    # upload as private
+npm run publish -- <brief-id> --youtube --at="2026-12-07 09:00"   # scheduled (SLOT_TIMEZONE)
+```
+
+Uses `.auth/youtube-client.json` (Desktop OAuth client, Google Cloud project `vantageprep`); the first run opens the
+browser once and saves `.auth/youtube-token.json`. Title/description/hashtags come from `script.json` captions; the
+video is marked as synthetic media (AI voice). Results go to `briefs/<id>/published.json`. Until the project passes
+YouTube's API audit, uploads may be forced to private: make them public in Studio.
+
+---
+
 ## Rules the pipeline enforces
 
 - **Accuracy**: every number, name and claim must come from a recorded query, a capture or `content/site.md`, with provenance.
