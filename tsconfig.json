@@ -17,6 +17,7 @@
   "exclude": [
     "remotion.config.ts",
     "pipeline",
+    "tests",
     "out",
     "node_modules"
   ]

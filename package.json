@@ -1,9 +1,8 @@
 {
-  "name": "videoTrial",
+  "name": "vantage-video-studio",
   "version": "1.0.0",
-  "description": "My Remotion video",
-  "repository": {},
-  "license": "UNLICENSED",
+  "description": "Agent harness (Claude Code) that turns a one-line idea into a fact-checked, on-brand short video",
+  "license": "MIT",
   "private": true,
   "dependencies": {
     "@googleapis/youtube": "^40.1.1",
@@ -34,7 +33,8 @@
     "playwright": "1.65.1",
     "prettier": "3.8.1",
     "tsx": "4.23.15",
-    "typescript": "5.9.3"
+    "typescript": "5.9.3",
+    "vitest": "^5.1.2"
   },
   "scripts": {
     "dev": "remotion studio",
@@ -50,6 +50,7 @@
     "studio:brief": "tsx pipeline/studio.ts",
     "tts": "tsx pipeline/steps/03-tts.ts",
     "transcribe": "tsx pipeline/steps/04-transcribe.ts",
-    "publish": "tsx pipeline/publish.ts"
+    "publish": "tsx pipeline/publish.ts",
+    "test": "vitest run"
   }
 }

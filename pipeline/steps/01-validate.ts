@@ -84,7 +84,12 @@ export function numbersIn(text: string): { raw: string; value: number }[] {
     let val: number | null = null;
     let raw = words[i];
     if (parts.length === 2 && TENS[parts[0]] && (ONES[parts[1]] || parts[1] === "one")) val = TENS[parts[0]] + (ONES[parts[1]] ?? 1);
-    else if (TENS[words[i]]) val = TENS[words[i]];
+    else if (TENS[words[i]] && (ONES[words[i + 1]] < 10 || words[i + 1] === "one")) {
+      // "twenty one" (space instead of hyphen) is one number when spoken.
+      val = TENS[words[i]] + (ONES[words[i + 1]] ?? 1);
+      raw += ` ${words[i + 1]}`;
+      i++;
+    } else if (TENS[words[i]]) val = TENS[words[i]];
     else if (ONES[words[i]]) val = ONES[words[i]];
     if (val === null) continue;
     if (words[i + 1] === "hundred") {

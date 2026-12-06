@@ -14,5 +14,5 @@
     "noUnusedLocals": true,
     "resolveJsonModule": true
   },
-  "include": ["./**/*.ts"]
+  "include": ["./**/*.ts", "../tests/**/*.ts"]
 }
