@@ -1,0 +1,28 @@
+{
+  "id": "jobs",
+  "file": "jobs.png",
+  "capturedAt": "2026-12-07T04:47:50.332Z",
+  "theme": "dark",
+  "viewport": {
+    "w": 1440,
+    "h": 1400
+  },
+  "scale": 2,
+  "image": {
+    "w": 2880,
+    "h": 2800
+  },
+  "focus": [
+    {
+      "selector": ".jobs-board__header",
+      "description": "Jobs header: open roles, new this week, companies",
+      "box": {
+        "x": 48,
+        "y": 258,
+        "w": 2784,
+        "h": 52
+      },
+      "text": "Jobs\n\n4,560 open roles\n1,140 new this week\n1,728 companies"
+    }
+  ]
+}

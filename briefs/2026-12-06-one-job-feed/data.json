@@ -1,0 +1,167 @@
+{
+  "facts": [
+    {
+      "id": "intern.listings",
+      "label": "internship listings across the three lists, before merging",
+      "value": 5504,
+      "source": {
+        "kind": "sql",
+        "query": "SELECT count(*) AS open_roles, count(*) FILTER (WHERE cardinality(sources) >= 2) AS on_multiple_lists, sum(cardinality(sources)) AS listings_before_merge FROM internship_postings WHERE is_active",
+        "ranAt": "2026-12-07T04:47:22.592Z"
+      }
+    },
+    {
+      "id": "intern.dupes",
+      "label": "internships that appear on more than one list",
+      "value": 221,
+      "source": {
+        "kind": "sql",
+        "query": "SELECT count(*) AS open_roles, count(*) FILTER (WHERE cardinality(sources) >= 2) AS on_multiple_lists, sum(cardinality(sources)) AS listings_before_merge FROM internship_postings WHERE is_active",
+        "ranAt": "2026-12-07T04:47:22.592Z"
+      }
+    },
+    {
+      "id": "intern.open",
+      "label": "open internships after merging",
+      "value": 5283,
+      "source": {
+        "kind": "sql",
+        "query": "SELECT count(*) AS open_roles, count(*) FILTER (WHERE cardinality(sources) >= 2) AS on_multiple_lists, sum(cardinality(sources)) AS listings_before_merge FROM internship_postings WHERE is_active",
+        "ranAt": "2026-12-07T04:47:22.592Z"
+      }
+    },
+    {
+      "id": "intern.new",
+      "label": "internships new this week",
+      "value": 670,
+      "source": {
+        "kind": "sql",
+        "query": "SELECT count(*) AS open_roles,\n       count(*) FILTER (WHERE date_posted >= (now() AT TIME ZONE 'America/Chicago')::date - 7) AS new_this_week,\n       count(DISTINCT company) AS companies\nFROM internship_postings\nWHERE is_active",
+        "ranAt": "2026-12-07T04:47:25.598Z"
+      }
+    },
+    {
+      "id": "intern.companies",
+      "label": "companies with open internships",
+      "value": 1457,
+      "source": {
+        "kind": "sql",
+        "query": "SELECT count(*) AS open_roles,\n       count(*) FILTER (WHERE date_posted >= (now() AT TIME ZONE 'America/Chicago')::date - 7) AS new_this_week,\n       count(DISTINCT company) AS companies\nFROM internship_postings\nWHERE is_active",
+        "ranAt": "2026-12-07T04:47:25.598Z"
+      }
+    },
+    {
+      "id": "jobs.open",
+      "label": "open new-grad roles after merging",
+      "value": 4560,
+      "source": {
+        "kind": "sql",
+        "query": "SELECT count(*) AS open_roles, count(*) FILTER (WHERE cardinality(sources) >= 2) AS on_multiple_lists, sum(cardinality(sources)) AS listings_before_merge FROM job_postings WHERE is_active",
+        "ranAt": "2026-12-07T04:47:24.249Z"
+      }
+    },
+    {
+      "id": "jobs.new",
+      "label": "new-grad roles new this week",
+      "value": 1140,
+      "source": {
+        "kind": "sql",
+        "query": "SELECT count(*) AS open_roles,\n       count(*) FILTER (WHERE date_posted >= (now() AT TIME ZONE 'America/Chicago')::date - 7) AS new_this_week,\n       count(DISTINCT company) AS companies\nFROM job_postings\nWHERE is_active",
+        "ranAt": "2026-12-07T04:47:26.716Z"
+      }
+    },
+    {
+      "id": "capture.merged",
+      "label": "a posting merged from two lists",
+      "value": "On 2 lists",
+      "source": {
+        "kind": "capture",
+        "file": "captures/internships.png"
+      }
+    },
+    {
+      "id": "site.sources",
+      "label": "three sources tagline",
+      "value": "Three job sources. One feed.",
+      "source": {
+        "kind": "site.md"
+      }
+    },
+    {
+      "id": "site.refresh",
+      "label": "refresh cadence",
+      "value": "updated every 30 minutes",
+      "source": {
+        "kind": "site.md"
+      }
+    },
+    {
+      "id": "site.closed",
+      "label": "closed postings",
+      "value": "Closed postings drop off on their own.",
+      "source": {
+        "kind": "site.md"
+      }
+    },
+    {
+      "id": "site.workmodel",
+      "label": "work model filter",
+      "value": "Filter by remote, hybrid or on-site.",
+      "source": {
+        "kind": "site.md"
+      }
+    },
+    {
+      "id": "site.visa",
+      "label": "visa filter",
+      "value": "Skip roles that need US citizenship or won't sponsor a visa.",
+      "source": {
+        "kind": "site.md"
+      }
+    },
+    {
+      "id": "site.alerts",
+      "label": "job alerts",
+      "value": "email alerts for new postings matching your companies, locations and roles (instant or daily)",
+      "source": {
+        "kind": "site.md"
+      }
+    },
+    {
+      "id": "site.trial",
+      "label": "trial line",
+      "value": "Try it free for 3 days",
+      "source": {
+        "kind": "site.md"
+      }
+    },
+    {
+      "id": "site.price.leetcode",
+      "label": "LeetCode Premium monthly, regular price",
+      "value": "$39/month",
+      "source": {
+        "kind": "site.md"
+      }
+    },
+    {
+      "id": "site.price.vantage",
+      "label": "Vantage monthly plan",
+      "value": "$7/month",
+      "source": {
+        "kind": "site.md"
+      }
+    },
+    {
+      "id": "site.price.asof",
+      "label": "LeetCode price date qualifier",
+      "value": "October 2026",
+      "source": {
+        "kind": "site.md"
+      }
+    }
+  ],
+  "notes": [
+    "Cross-check 2026-12-06: captures match the DB — Internships 5,283 open / 670 new this week / 1,457 companies; Jobs 4,560 / 1,140 / 1,728. 5,504 listings before merge − 221 roles on 2+ lists (none on all 3) = 5,283 unique.",
+    "Source names are not shown or said (site.md). Job alerts are never captured (personal UI); the alerts scene is a text card backed by site.md."
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "internships",
+  "file": "internships.png",
+  "capturedAt": "2026-12-07T04:47:44.862Z",
+  "theme": "dark",
+  "viewport": {
+    "w": 1440,
+    "h": 1400
+  },
+  "scale": 2,
+  "image": {
+    "w": 2880,
+    "h": 2800
+  },
+  "focus": [
+    {
+      "selector": ".jobs-board__header",
+      "description": "Internships header: open roles, new this week, companies",
+      "box": {
+        "x": 48,
+        "y": 258,
+        "w": 2784,
+        "h": 52
+      },
+      "text": "Internships\n\n5,283 open roles\n670 new this week\n1,457 companies"
+    },
+    {
+      "selector": "[data-tour=\"job-row\"]:has-text(\"On 2 lists\") >> nth=0",
+      "description": "A posting merged from two lists",
+      "box": {
+        "x": 50,
+        "y": 1162,
+        "w": 2780,
+        "h": 182
+      },
+      "text": "AI Software Development Intern\nNew\nMcKinstry\nSeattle, WA\nOn 2 lists"
+    },
+    {
+      "selector": "[data-tour=\"job-toggles\"]",
+      "description": "Work model + visa filters",
+      "box": {
+        "x": 48,
+        "y": 442,
+        "w": 1454,
+        "h": 58
+      },
+      "text": "Any setting\nHybrid\nOn Site\nRemote\nHide visa blockers\nFAANG+\nHas salary\nNew this week"
+    }
+  ]
+}

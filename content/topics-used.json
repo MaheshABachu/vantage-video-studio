@@ -6,6 +6,12 @@
       "pillar": "Company question intel",
       "company": "Meta",
       "date": "2026-12-05"
+    },
+    {
+      "briefId": "2026-12-06-one-job-feed",
+      "idea": "Three job sources merged into one feed, plus tailored email alerts",
+      "pillar": "hiring market pulse",
+      "date": "2026-12-06"
     }
   ]
 }

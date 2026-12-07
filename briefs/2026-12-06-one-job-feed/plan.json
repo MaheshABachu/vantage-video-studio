@@ -1,0 +1,42 @@
+{
+  "queries": [
+    { "id": "intern_merge", "purpose": "Internships: unique open roles, roles on 2+ lists, listings before merging", "sql": "SELECT count(*) AS open_roles, count(*) FILTER (WHERE cardinality(sources) >= 2) AS on_multiple_lists, sum(cardinality(sources)) AS listings_before_merge FROM internship_postings WHERE is_active" },
+    { "id": "jobs_merge", "purpose": "New-grad jobs: unique open roles, roles on 2+ lists, listings before merging", "sql": "SELECT count(*) AS open_roles, count(*) FILTER (WHERE cardinality(sources) >= 2) AS on_multiple_lists, sum(cardinality(sources)) AS listings_before_merge FROM job_postings WHERE is_active" },
+    { "id": "intern", "purpose": "Internships header", "named": "posting_summary", "params": { "kind": "internships" } },
+    { "id": "jobs", "purpose": "Jobs header", "named": "posting_summary", "params": { "kind": "jobs" } }
+  ],
+  "captures": [
+    {
+      "id": "internships",
+      "route": "/",
+      "theme": "dark",
+      "viewport": { "w": 1440, "h": 1400 },
+      "output": "screenshot",
+      "steps": [
+        { "action": "click", "selector": "role=button[name=\"Internships\"]" },
+        { "action": "waitFor", "selector": "[data-tour=\"job-row\"]", "state": "visible" },
+        { "action": "wait", "ms": 800 }
+      ],
+      "focus": [
+        { "selector": ".jobs-board__header", "description": "Internships header: open roles, new this week, companies" },
+        { "selector": "[data-tour=\"job-row\"]:has-text(\"On 2 lists\") >> nth=0", "description": "A posting merged from two lists" },
+        { "selector": "[data-tour=\"job-toggles\"]", "description": "Work model + visa filters" }
+      ]
+    },
+    {
+      "id": "jobs",
+      "route": "/",
+      "theme": "dark",
+      "viewport": { "w": 1440, "h": 1400 },
+      "output": "screenshot",
+      "steps": [
+        { "action": "click", "selector": "role=button[name=\"Jobs\"]" },
+        { "action": "waitFor", "selector": "[data-tour=\"job-row\"]", "state": "visible" },
+        { "action": "wait", "ms": 800 }
+      ],
+      "focus": [
+        { "selector": ".jobs-board__header", "description": "Jobs header: open roles, new this week, companies" }
+      ]
+    }
+  ]
+}

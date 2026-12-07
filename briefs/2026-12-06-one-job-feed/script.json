@@ -1,0 +1,33 @@
+{
+  "title": "Three internship lists, one feed",
+  "theme": "dark",
+  "scenes": [
+    { "type": "hook", "text": "Checking three internship lists every day?" },
+    { "type": "statCallout", "factIds": ["intern.listings", "intern.dupes", "intern.open"], "labels": ["listings across 3 lists", "on more than one list", "unique open internships"] },
+    { "type": "captureFocus", "captureId": "internships", "focusIndex": 1, "caption": "On 2 lists, shown once" },
+    { "type": "captureFocus", "captureId": "internships", "focusIndex": 0, "caption": "Updated every 30 minutes" },
+    { "type": "statCallout", "factIds": ["jobs.open", "jobs.new"], "labels": ["open new-grad roles", "new this week"] },
+    { "type": "captureFocus", "captureId": "internships", "focusIndex": 2, "caption": "Remote, hybrid, on-site, visa filters" },
+    { "type": "hook", "text": "Email alerts for your companies, locations and roles. Instant or daily." },
+    { "type": "priceCompare", "factIds": ["site.price.leetcode", "site.price.vantage"], "labels": ["LeetCode Premium", "Vantage"], "note": "LeetCode Premium monthly plan, regular price as of October 2026" },
+    { "type": "adCard", "headline": "Company questions + every internship, one place.", "subline": "Try Vantage free for 3 days — vantageprep.dev" }
+  ],
+  "sceneNarration": [
+    "Checking three different internship lists every day? Stop.",
+    "Between them, there are 5,504 listings. 221 roles show up on more than one list. Merged, that's 5,283 unique internships.",
+    "When a role is on two lists, you see it once.",
+    "One feed, updated every 30 minutes. Closed postings drop off on their own.",
+    "New-grad roles get their own tab. 4,560 open, 1,140 new this week.",
+    "Filter remote, hybrid or on-site, and skip roles that won't sponsor a visa.",
+    "Then get email alerts for the companies, locations and roles you pick. Instant or daily.",
+    "And LeetCode Premium? 39 dollars a month, as of October 2026. Vantage is 7.",
+    "Find company-tagged questions on Vantage. Try it free for 3 days at vantageprep dot dev."
+  ],
+  "captions": {
+    "tiktok": "Three internship lists, one feed: 5,283 unique internships, duplicates merged, plus email alerts for the companies you pick. Try Vantage free for 3 days — vantageprep.dev",
+    "instagram": "Stop checking three internship lists 🙅 One feed, duplicates merged, email alerts for your companies. Try Vantage free for 3 days — vantageprep.dev",
+    "youtubeTitle": "Stop checking three internship lists every day",
+    "youtubeDescription": "Three job sources. One feed.\n\nAcross three internship lists there are 5,504 listings; 221 roles show up on more than one. Merged, that's 5,283 unique open internships, updated every 30 minutes. Closed postings drop off on their own.\n\nNew-grad roles have their own tab: 4,560 open, 1,140 new this week. Filter by remote, hybrid or on-site, skip roles that won't sponsor a visa, and get email alerts for new postings matching your companies, locations and roles (instant or daily).\n\nLeetCode Premium is $39/month (regular monthly price as of October 2026). Vantage is $7/month.\n\nFind company-tagged questions on Vantage. Try it free for 3 days → https://www.vantageprep.dev"
+  },
+  "hashtags": ["#internships", "#newgrad", "#jobsearch", "#softwareengineer", "#csstudent", "#codinginterview"]
+}

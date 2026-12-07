@@ -1,0 +1,60 @@
+{
+  "results": {
+    "intern_merge": {
+      "purpose": "Internships: unique open roles, roles on 2+ lists, listings before merging",
+      "provenance": "SELECT count(*) AS open_roles, count(*) FILTER (WHERE cardinality(sources) >= 2) AS on_multiple_lists, sum(cardinality(sources)) AS listings_before_merge FROM internship_postings WHERE is_active",
+      "ranAt": "2026-12-07T04:47:22.592Z",
+      "rows": [
+        {
+          "open_roles": "5283",
+          "on_multiple_lists": "221",
+          "listings_before_merge": "5504"
+        }
+      ]
+    },
+    "jobs_merge": {
+      "purpose": "New-grad jobs: unique open roles, roles on 2+ lists, listings before merging",
+      "provenance": "SELECT count(*) AS open_roles, count(*) FILTER (WHERE cardinality(sources) >= 2) AS on_multiple_lists, sum(cardinality(sources)) AS listings_before_merge FROM job_postings WHERE is_active",
+      "ranAt": "2026-12-07T04:47:24.249Z",
+      "rows": [
+        {
+          "open_roles": "4560",
+          "on_multiple_lists": "181",
+          "listings_before_merge": "4741"
+        }
+      ]
+    },
+    "intern": {
+      "purpose": "Internships header",
+      "named": "posting_summary",
+      "params": {
+        "kind": "internships"
+      },
+      "provenance": "SELECT count(*) AS open_roles,\n       count(*) FILTER (WHERE date_posted >= (now() AT TIME ZONE 'America/Chicago')::date - 7) AS new_this_week,\n       count(DISTINCT company) AS companies\nFROM internship_postings\nWHERE is_active",
+      "ranAt": "2026-12-07T04:47:25.598Z",
+      "rows": [
+        {
+          "open_roles": "5283",
+          "new_this_week": "670",
+          "companies": "1457"
+        }
+      ]
+    },
+    "jobs": {
+      "purpose": "Jobs header",
+      "named": "posting_summary",
+      "params": {
+        "kind": "jobs"
+      },
+      "provenance": "SELECT count(*) AS open_roles,\n       count(*) FILTER (WHERE date_posted >= (now() AT TIME ZONE 'America/Chicago')::date - 7) AS new_this_week,\n       count(DISTINCT company) AS companies\nFROM job_postings\nWHERE is_active",
+      "ranAt": "2026-12-07T04:47:26.716Z",
+      "rows": [
+        {
+          "open_roles": "4560",
+          "new_this_week": "1140",
+          "companies": "1728"
+        }
+      ]
+    }
+  }
+}
